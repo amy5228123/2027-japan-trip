@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="雪夜記帳" />
+  <meta name="theme-color" content="#141B3A" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE0ElEQVR42u3dP2scRxiAcelQnyaNcaMmCAQBl8auXLlJIUMgJF/AfYp8CBXp9QUcAgapcOPKVUClIWAwatwlrYv0KQ6O43Ta29uZd3Zm7vcUYnV3u7Z2nn3fd/7c7vG3j58dAdtYOAUgB8gBcoAcIAfIAXKAHCAHyAGQA+QAOUAOzMGJU7Diy6eb5cbp+YWzIXJsMWNjmxwAOUCOCazXGWqOJceJC4wVcSKHIo4cU83gBzlADiC9IN3II6fnF3+/eeKczsv3v3ysInLo/lVIxsovdW6FE3X6kaVd1BziBzlQPq3EVUOYpc4QOXrjfoWh5kBsz/HYnX0gcoAcIAfIAXKAHCAHOiHkG2/vHn0d87Gz66v1Xz+/em2vfff64Z9vRA5s5+728u72khwYUqQNOeJERuEQsmCGEFJCDmZ05oeaA/FyCBv9BY8FM/ghrYAcyEeGZYJySrV89/Q3kQPSCsgBcoAcIAfIAXIAnppQhoEFoRtLR8mRxPMXP/714W0TRx6zSHj1mQotWTRnxupnzUf+/Or1yOXjKbuQY7P97m/XduSUNq7Kj8Ym3jZaLksWyHjMfWuL6FokceKtvVnZvH5EmzGyjVP2jZOjva5sUDWa3Yyz66vxrbv1w7OnmCbHOdZbMaVEWN83uxkTjlObHz2Mc0zrgkZ0eQa0GJk4lq9UUpa2OkK6YcO+LV2mCN3ZRx3TfZ1RlIaHzyf7EWfGtLywMyvN5UfbcysT/IjoDD/UouMb9f6HaxgwbX7ibS8/8ppR8oKeJXj0MCs70o+4mJErEdQWPDqZst/pR6gZGa/yqobP+1nPMb69s5hRvhXL/4tdLfZ5aHAs12DXmJyS3oTrR5g3s/S8Eixufv9A6E2O4eIjtNQgR8PFBzPIsd0DZpADOckwK7taUeJeDJWQuMZnRf7HeBVQJKgDslfqGRjNTOzNDhxqZ882lxZRaSXv/69ayo9AFDYjquY4ED8ivJm8b8Q5jypID82PLHNmk2fvgs52k8sExxQHBYa/zq6vis13zDKOHtiVFTxSVp/PHjaOjHPkvaCnLUPfubhwruk3coQH/IEQMia6zDgx6xYMIcnloe8c7Jub5iX2WfZBA2I1DILtbNQJV/y0gzRZcxzUaPrWuiFl9fl4veLOs7QS27MdvjdL5Xf8iUoroWGjwrSSsW6YpkVEcgmRo4aEMu8asMl+pASM7H6cdGlGJSXIXoqk55G728u8fpzQokCVWqy2WDZBLkVOODFLXyaUVYt43gqiIAfIgRp6K5XguwgiB8gBcoAcIAfIAV3ZB/nv678D7/7x5/uNV37+6aV3s78rcqAoGdZzfHz/q/NYJ09e/i5yQFoBOUAOkAPkADlADoAcIAfIAXKAHCAHyAFygBwgxxgSlxshiPR2ETlADswlh8zSX07JGTn40ZkZ0gpKySF49BQ28kcOfnRjxlHc7a19Da5pLWJrDiGkdTOOop+3Ioq06ERROaC3gt7wMJ5W+fLpZrlxen4hcmCLGRvb5GDGzc5XyAEFKWaiRFe2QOl04Jkl6MQuSv4ZcaXTobFuQ9wlpyvbgx9qDnRXkJYJgGi1IIXIAXKAHAA5QA6QA+QAOUAOkAPkADlADpADIAfIAXKAHCAHyAFygBwgB8gBrPgf6pwvYDaNRTAAAAAASUVORK5CYII=" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE0ElEQVR42u3dP2scRxiAcelQnyaNcaMmCAQBl8auXLlJIUMgJF/AfYp8CBXp9QUcAgapcOPKVUClIWAwatwlrYv0KQ6O43Ta29uZd3Zm7vcUYnV3u7Z2nn3fd/7c7vG3j58dAdtYOAUgB8gBcoAcIAfIAXKAHCAHyAGQA+QAOUAOzMGJU7Diy6eb5cbp+YWzIXJsMWNjmxwAOUCOCazXGWqOJceJC4wVcSKHIo4cU83gBzlADiC9IN3II6fnF3+/eeKczsv3v3ysInLo/lVIxsovdW6FE3X6kaVd1BziBzlQPq3EVUOYpc4QOXrjfoWh5kBsz/HYnX0gcoAcIAfIAXKAHCAHOiHkG2/vHn0d87Gz66v1Xz+/em2vfff64Z9vRA5s5+728u72khwYUqQNOeJERuEQsmCGEFJCDmZ05oeaA/FyCBv9BY8FM/ghrYAcyEeGZYJySrV89/Q3kQPSCsgBcoAcIAfIAXIAnppQhoEFoRtLR8mRxPMXP/714W0TRx6zSHj1mQotWTRnxupnzUf+/Or1yOXjKbuQY7P97m/XduSUNq7Kj8Ym3jZaLksWyHjMfWuL6FokceKtvVnZvH5EmzGyjVP2jZOjva5sUDWa3Yyz66vxrbv1w7OnmCbHOdZbMaVEWN83uxkTjlObHz2Mc0zrgkZ0eQa0GJk4lq9UUpa2OkK6YcO+LV2mCN3ZRx3TfZ1RlIaHzyf7EWfGtLywMyvN5UfbcysT/IjoDD/UouMb9f6HaxgwbX7ibS8/8ppR8oKeJXj0MCs70o+4mJErEdQWPDqZst/pR6gZGa/yqobP+1nPMb69s5hRvhXL/4tdLfZ5aHAs12DXmJyS3oTrR5g3s/S8Eixufv9A6E2O4eIjtNQgR8PFBzPIsd0DZpADOckwK7taUeJeDJWQuMZnRf7HeBVQJKgDslfqGRjNTOzNDhxqZ882lxZRaSXv/69ayo9AFDYjquY4ED8ivJm8b8Q5jypID82PLHNmk2fvgs52k8sExxQHBYa/zq6vis13zDKOHtiVFTxSVp/PHjaOjHPkvaCnLUPfubhwruk3coQH/IEQMia6zDgx6xYMIcnloe8c7Jub5iX2WfZBA2I1DILtbNQJV/y0gzRZcxzUaPrWuiFl9fl4veLOs7QS27MdvjdL5Xf8iUoroWGjwrSSsW6YpkVEcgmRo4aEMu8asMl+pASM7H6cdGlGJSXIXoqk55G728u8fpzQokCVWqy2WDZBLkVOODFLXyaUVYt43gqiIAfIgRp6K5XguwgiB8gBcoAcIAfIAV3ZB/nv678D7/7x5/uNV37+6aV3s78rcqAoGdZzfHz/q/NYJ09e/i5yQFoBOUAOkAPkADlADoAcIAfIAXKAHCAHyAFygBwgxxgSlxshiPR2ETlADswlh8zSX07JGTn40ZkZ0gpKySF49BQ28kcOfnRjxlHc7a19Da5pLWJrDiGkdTOOop+3Ioq06ERROaC3gt7wMJ5W+fLpZrlxen4hcmCLGRvb5GDGzc5XyAEFKWaiRFe2QOl04Jkl6MQuSv4ZcaXTobFuQ9wlpyvbgx9qDnRXkJYJgGi1IIXIAXKAHAA5QA6QA+QAOUAOkAPkADlADpADIAfIAXKAHCAHyAFygBwgB8gBrPgf6pwvYDaNRTAAAAAASUVORK5CYII=" />
+  <title>雪夜車票 Winter Express｜日本跨年雙人記帳（娟 &amp; 花）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#141B3A',
+            night2: '#232C5C',
+            stage: '#070B1A',
+            ticket: '#EFE3C4',
+            ticket2: '#E4D4AC',
+            ink: '#2A2418',
+            vermilion: '#C8342B',
+            gold: '#E7C16A',
+            snow: '#F4F1EA',
+            railBlue: '#3D6AA8',
+            railGreen: '#4F8A5B',
+            mustard: '#A37A1F'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            disp: ['"DM Serif Display"', '"Noto Serif TC"', 'serif'],
+            mono: ['"IBM Plex Mono"', '"Noto Serif TC"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --night: #141B3A;
+      --night2: #232C5C;
+      --ticket: #EFE3C4;
+      --ticket2: #E4D4AC;
+      --ink: #2A2418;
+      --red: #C8342B;
+      --gold: #E7C16A;
+      --snow: #F4F1EA;
+      --blue: #3D6AA8;
+      --green: #4F8A5B;
+      --mustard: #A37A1F;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --serif: 'Noto Serif TC', serif;
+      --disp: 'DM Serif Display', 'Noto Serif TC', serif;
+      --mono: 'IBM Plex Mono', 'Noto Serif TC', monospace;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background: radial-gradient(1200px 700px at 80% 10%, #232C5C, #141B3A);
+      background-color: #141B3A;
+      background-attachment: fixed;
+      color: var(--snow);
+      font-family: var(--serif);
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    #app, .fab-container {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .num {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .disp-num {
+      font-family: var(--disp);
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gentle Falling Snow Layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+    .snow-layer::before,
+    .snow-layer::after {
+      content: '';
+      position: absolute;
+      inset: -120px 0 0 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(244, 241, 234, 0.9), transparent),
+        radial-gradient(2.5px 2.5px at 42% 68%, rgba(244, 241, 234, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 78% 34%, rgba(244, 241, 234, 0.85), transparent),
+        radial-gradient(2px 2px at 88% 82%, rgba(244, 241, 234, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 26% 86%, rgba(244, 241, 234, 0.65), transparent),
+        radial-gradient(2px 2px at 62% 14%, rgba(244, 241, 234, 0.8), transparent);
+      background-size: 260px 260px;
+      animation: snowfall 16s linear infinite;
+    }
+    .snow-layer::after {
+      background-size: 340px 340px;
+      opacity: 0.6;
+      animation-duration: 24s;
+      animation-delay: -7s;
+    }
+    @keyframes snowfall {
+      from { transform: translateY(0); }
+      to { transform: translateY(260px); }
+    }
+
+    /* Ticket Card Styling */
+    .ticket-card {
+      background-color: var(--ticket);
+      color: var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 18px 36px rgba(7, 11, 26, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .ticket-stripe {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(90deg, #C8342B 0 28px, transparent 28px 38px);
+    }
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #182144;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .ticket-notch-left { left: -8px; }
+    .ticket-notch-right { right: -8px; }
+
+    .ticket-dash {
+      border-top: 2px dashed rgba(42, 36, 24, 0.22);
+    }
+    .ticket-tilt-l {
+      transform: rotate(-0.45deg);
+      transition: transform 0.25s var(--ease);
+    }
+    .ticket-tilt-r {
+      transform: rotate(0.45deg);
+      transition: transform 0.25s var(--ease);
+    }
+    .ticket-tilt-l:hover,
+    .ticket-tilt-r:hover {
+      transform: rotate(0deg);
+    }
+
+    /* Circular Red Stamp */
+    .hanko-stamp {
+      border: 2.5px solid var(--red);
+      color: var(--red);
+      border-radius: 9999px;
+      transform: rotate(-10deg);
+      opacity: 0.9;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s var(--ease) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer::before, .snow-layer::after { animation: none; }
+      .animate-slide-up, .animate-fade-in { animation: none; }
+    }
+
+    .modal-backdrop {
+      background-color: rgba(7, 11, 26, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+    }
+    .fab-safe {
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+    input, select, textarea {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body class="font-serif min-h-screen antialiased selection:bg-gold/30 selection:text-snow">
+  <!-- Subtle Falling Snow -->
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <div id="app" class="max-w-lg mx-auto min-h-screen flex flex-col relative z-10 pb-28">
+
+    <!-- Top Gold Progress / Rail Accent -->
+    <div class="h-1 w-full bg-gradient-to-r from-gold/40 via-gold to-gold/40"></div>
+
+    <!-- Sticky Header & Date Tabs -->
+    <header class="sticky top-0 z-30 bg-night/95 backdrop-blur-md border-b border-gold/20 safe-top">
+      <!-- Top Bar -->
+      <div class="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase leading-none">
+            2027 雙寶跨年 ／ WINTER EXPRESS
+          </div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <h1 class="text-lg font-black tracking-tight text-snow truncate">雪夜旅費乘車券</h1>
+            <span class="text-xs font-medium text-snow/75 shrink-0">娟 &amp; 花</span>
+          </div>
+        </div>
+
+        <!-- Custom Exchange Rate Button -->
+        <button
+          id="btn-open-rate"
+          type="button"
+          class="shrink-0 flex items-center gap-1.5 bg-night2/90 hover:bg-night2 active:scale-95 transition px-3 py-1.5 rounded-full border border-gold/45 text-xs font-medium text-snow shadow-sm"
+          title="修改日幣匯率"
+        >
+          <span class="font-mono text-gold/90">¥1 =</span>
+          <span id="header-rate-value" class="num font-semibold text-gold">NT$0.215</span>
+          <svg class="w-3.5 h-3.5 text-snow/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Horizontal Scrollable Ticket Date Tabs -->
+      <nav aria-label="行程日期分頁" class="relative">
+        <div id="date-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 pb-2.5 pt-0.5">
+          <!-- Populated by JS -->
+        </div>
+      </nav>
+    </header>
+
+    <!-- Sample Data Notice Banner (hidden once cleared) -->
+    <div id="sample-banner" class="hidden mx-4 mt-3.5 px-3.5 py-2.5 rounded-xl bg-night2/85 border border-gold/35 flex items-center justify-between gap-3">
+      <div class="text-xs text-snow/90 leading-relaxed">
+        <span class="font-bold text-gold">目前含範例票根</span>
+        <span class="text-snow/70">，正式出發前可一鍵清空。</span>
+      </div>
+      <button
+        id="btn-clear-samples-banner"
+        type="button"
+        class="shrink-0 text-xs font-bold text-ink bg-gold hover:bg-gold/90 active:scale-95 transition px-2.5 py-1 rounded-lg"
+      >
+        清空範例資料
+      </button>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content" class="flex-1 px-4 pt-4 space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Floating Action Button (FAB) -->
+    <div class="fab-container fab-safe fixed right-0 left-0 max-w-lg mx-auto pointer-events-none z-20 px-4 flex justify-end">
+      <button
+        id="btn-fab-add"
+        type="button"
+        class="pointer-events-auto flex items-center gap-2 bg-vermilion hover:bg-vermilion/90 active:scale-95 transition text-snow font-bold px-5 py-3.5 rounded-full shadow-xl shadow-stage/60 border border-snow/25 text-sm tracking-wide"
+      >
+        <span class="text-lg leading-none font-bold">＋</span>
+        <span>記一筆</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Expense Modal (iPhone-Optimized Vintage Ticket Sheet) -->
+  <div id="expense-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
+    <form id="expense-form" class="w-full max-w-lg bg-ticket text-ink rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92dvh] flex flex-col animate-slide-up overflow-hidden border border-ticket2">
+      <div class="ticket-stripe shrink-0"></div>
+      <input type="hidden" id="form-id" value="" />
+      <input type="hidden" id="form-date" value="2026-12-25" />
+
+      <!-- Pinned Modal Header -->
+      <div class="px-4 py-3 bg-ticket border-b-2 border-dashed border-ink/20 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <h2 id="expense-modal-title" class="text-base font-black text-ink">新增一筆消費</h2>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-vermilion uppercase">TICKET</span>
+        </div>
+        <button id="btn-close-expense-modal" type="button" class="w-9 h-9 rounded-full bg-ticket2 hover:bg-ink/10 active:scale-95 flex items-center justify-center text-ink/80 transition font-mono text-sm" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Compact Form Body -->
+      <div class="overflow-y-auto px-4 py-3 space-y-3 flex-1">
+        <!-- 1. Amount & Currency + Quick Amount Chips -->
+        <div class="bg-ticket2/80 rounded-2xl p-3 border border-ink/15">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="inline-flex rounded-xl bg-ticket p-0.5 border border-ink/15" role="group" aria-label="幣別切換">
+              <button type="button" data-currency="JPY" class="currency-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition">JPY ¥</button>
+              <button type="button" data-currency="TWD" class="currency-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition">TWD NT$</button>
+            </div>
+            <span id="form-converted-preview" class="num text-xs font-bold text-vermilion">≈ NT$ 0</span>
+          </div>
+
+          <div class="flex items-center bg-snow/90 rounded-xl px-3 py-2 border border-ink/20 focus-within:border-vermilion">
+            <span id="form-currency-prefix" class="num text-xl font-bold text-vermilion mr-2 select-none">¥</span>
+            <input
+              id="form-amount"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              min="0.01"
+              required
+              placeholder="輸入金額"
+              class="num w-full text-2xl font-bold text-ink bg-transparent outline-none placeholder:text-ink/30"
+            />
+            <button type="button" id="btn-clear-amount" class="shrink-0 ml-1 px-2 py-1 rounded-lg text-[11px] font-bold text-ink/55 hover:text-ink hover:bg-ticket2 transition">歸零</button>
+          </div>
+
+          <!-- One-tap Quick Amount Increments -->
+          <div id="quick-amount-chips" class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar">
+            <button type="button" data-add-amount="100" class="quick-amt-btn shrink-0 num px-2.5 py-1 rounded-lg bg-ticket hover:bg-ink hover:text-snow border border-ink/15 text-xs font-bold text-ink transition">+100</button>
+            <button type="button" data-add-amount="500" class="quick-amt-btn shrink-0 num px-2.5 py-1 rounded-lg bg-ticket hover:bg-ink hover:text-snow border border-ink/15 text-xs font-bold text-ink transition">+500</button>
+            <button type="button" data-add-amount="1000" class="quick-amt-btn shrink-0 num px-2.5 py-1 rounded-lg bg-ticket hover:bg-ink hover:text-snow border border-ink/15 text-xs font-bold text-ink transition">+1,000</button>
+            <button type="button" data-add-amount="5000" class="quick-amt-btn shrink-0 num px-2.5 py-1 rounded-lg bg-ticket hover:bg-ink hover:text-snow border border-ink/15 text-xs font-bold text-ink transition">+5,000</button>
+          </div>
+        </div>
+
+        <!-- 2. Payer & Split (Big Thumb-Friendly Buttons) -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-payer="娟" class="payer-btn py-2.5 rounded-xl border-2 text-sm font-bold transition flex items-center justify-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-railBlue text-snow text-[11px] flex items-center justify-center font-bold">娟</span>
+            <span>娟 先付</span>
+          </button>
+          <button type="button" data-payer="花" class="payer-btn py-2.5 rounded-xl border-2 text-sm font-bold transition flex items-center justify-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-vermilion text-snow text-[11px] flex items-center justify-center font-bold">花</span>
+            <span>花 先付</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-split="split" class="split-btn py-2 px-1.5 rounded-xl border-2 text-xs font-bold transition">🤝 兩人均分</button>
+          <button type="button" data-split="juan" class="split-btn py-2 px-1.5 rounded-xl border-2 text-xs font-bold transition">👤 娟個人</button>
+          <button type="button" data-split="hua" class="split-btn py-2 px-1.5 rounded-xl border-2 text-xs font-bold transition">👤 花個人</button>
+        </div>
+
+        <!-- 3. Compact Category Grid -->
+        <div>
+          <div id="form-categories" class="grid grid-cols-4 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 4. Note + Quick Note Chips -->
+        <div class="space-y-1.5">
+          <input
+            id="form-note"
+            type="text"
+            maxlength="60"
+            placeholder="備註（選填，如：拉麵、藥妝、Suica）"
+            class="w-full bg-snow/90 border border-ink/20 rounded-xl px-3.5 py-2.5 text-base text-ink placeholder:text-ink/40 outline-none focus:border-vermilion"
+          />
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-quick-note="拉麵" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">🍜 拉麵</button>
+            <button type="button" data-quick-note="超商零食" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">🏪 超商</button>
+            <button type="button" data-quick-note="藥妝" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">🛍️ 藥妝</button>
+            <button type="button" data-quick-note="Suica 儲值" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">🚃 Suica</button>
+            <button type="button" data-quick-note="咖啡甜點" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">☕ 咖啡</button>
+            <button type="button" data-quick-note="伴手禮" class="quick-note-btn shrink-0 px-2.5 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink/80 transition">🎁 伴手禮</button>
+          </div>
+        </div>
+
+        <!-- 5. Horizontal Date Pill Strip (replaces clunky iOS wheel picker) -->
+        <div>
+          <div class="text-[11px] font-bold text-ink/60 mb-1">消費日期</div>
+          <div id="form-date-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinned Bottom Submit Footer (always reachable on iPhone) -->
+      <div class="px-4 pt-2.5 bg-ticket border-t-2 border-dashed border-ink/20 shrink-0 safe-bottom">
+        <button
+          id="btn-submit-expense"
+          type="submit"
+          class="w-full py-3.5 rounded-2xl bg-vermilion hover:bg-vermilion/90 active:scale-[0.99] transition text-snow font-black text-base shadow-md"
+        >
+          儲存這筆消費
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Exchange Rate Modal -->
+  <div id="rate-modal" class="fixed inset-0 z-40 hidden items-center justify-center modal-backdrop p-4">
+    <div class="w-full max-w-sm bg-ticket text-ink rounded-3xl shadow-2xl border border-ticket2 overflow-hidden animate-slide-up">
+      <div class="ticket-stripe"></div>
+      <div class="px-5 py-3.5 border-b-2 border-dashed border-ink/20 flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-vermilion uppercase">EXCHANGE RATE</div>
+          <h2 class="text-base font-black text-ink">自訂參考匯率</h2>
+        </div>
+        <button id="btn-close-rate-modal" type="button" class="w-8 h-8 rounded-full bg-ticket2 hover:bg-ink/10 flex items-center justify-center text-ink/70 font-mono" aria-label="關閉">✕</button>
+      </div>
+      <form id="rate-form" class="p-5 space-y-4">
+        <p class="text-xs text-ink/70 leading-relaxed">修改後，全站所有日幣與台幣換算、總計與結算金額都會即時重新計算。</p>
+        <div class="bg-ticket2/80 rounded-2xl p-3.5 border border-ink/15 flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-ink shrink-0">1 日幣 (JPY) ＝</span>
+          <div class="flex items-center gap-1.5">
+            <input
+              id="rate-input"
+              type="number"
+              inputmode="decimal"
+              step="0.0001"
+              min="0.01"
+              max="10"
+              required
+              class="num w-24 text-right text-xl font-bold text-vermilion bg-snow/90 border border-ink/20 rounded-xl px-2.5 py-1.5 outline-none focus:border-vermilion"
+            />
+            <span class="text-xs font-bold text-ink/70">台幣</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] text-ink/60 mr-1 font-bold">常用：</span>
+          <button type="button" data-preset-rate="0.210" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.210</button>
+          <button type="button" data-preset-rate="0.215" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.215</button>
+          <button type="button" data-preset-rate="0.220" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.220</button>
+          <button type="button" data-preset-rate="0.225" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.225</button>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-night hover:bg-night2 text-gold font-bold text-sm transition">
+          套用匯率
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (In-page replacement for confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+    <div class="w-full max-w-xs bg-ticket text-ink rounded-3xl shadow-2xl border border-ticket2 overflow-hidden animate-slide-up">
+      <div class="ticket-stripe"></div>
+      <div class="p-5">
+        <h3 id="confirm-title" class="text-base font-black text-ink">確認操作</h3>
+        <p id="confirm-message" class="text-xs text-ink/75 mt-2 leading-relaxed"></p>
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <button id="btn-confirm-cancel" type="button" class="py-2.5 rounded-xl bg-ticket2 hover:bg-ink/15 text-ink text-xs font-bold transition">取消</button>
+          <button id="btn-confirm-ok" type="button" class="py-2.5 rounded-xl bg-vermilion hover:bg-vermilion/90 text-snow text-xs font-bold transition">確定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-night border border-gold/50 text-gold text-xs font-bold shadow-xl whitespace-nowrap animate-fade-in"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. Constants & Configuration
+      // ==========================================
+      const STORAGE_KEY = 'jp_trip_ledger_juan_hua_2026_v1';
+      const DEFAULT_RATE = 0.215;
+
+      const TABS = [
+        { id: 'overview', label: '總覽', sub: '全趟', code: 'ALL', fullLabel: '整趟旅程總覽' },
+        { id: 'pre', label: '行前', sub: '預付', code: 'PRE', fullLabel: '行前預付（機票／飯店／票券）' },
+        { id: '2026-12-25', label: '12/25', sub: '五', code: 'DAY 01', fullLabel: '2026/12/25（五）DAY 01' },
+        { id: '2026-12-26', label: '12/26', sub: '六', code: 'DAY 02', fullLabel: '2026/12/26（六）DAY 02' },
+        { id: '2026-12-27', label: '12/27', sub: '日', code: 'DAY 03', fullLabel: '2026/12/27（日）DAY 03' },
+        { id: '2026-12-28', label: '12/28', sub: '一', code: 'DAY 04', fullLabel: '2026/12/28（一）DAY 04' },
+        { id: '2026-12-29', label: '12/29', sub: '二', code: 'DAY 05', fullLabel: '2026/12/29（二）DAY 05' },
+        { id: '2026-12-30', label: '12/30', sub: '三', code: 'DAY 06', fullLabel: '2026/12/30（三）DAY 06' },
+        { id: '2026-12-31', label: '12/31', sub: '跨年', code: 'DAY 07', fullLabel: '2026/12/31（四）DAY 07 跨年夜' },
+        { id: '2027-01-01', label: '1/1', sub: '五', code: 'DAY 08', fullLabel: '2027/01/01（五）DAY 08' },
+        { id: '2027-01-02', label: '1/2', sub: '六', code: 'DAY 09', fullLabel: '2027/01/02（六）DAY 09' },
+        { id: '2027-01-03', label: '1/3', sub: '日', code: 'DAY 10', fullLabel: '2027/01/03（日）DAY 10' },
+        { id: '2027-01-04', label: '1/4', sub: '一', code: 'DAY 11', fullLabel: '2027/01/04（一）DAY 11' }
+      ];
+
+      const DAY_TABS = TABS.filter(function (t) { return t.id !== 'overview'; });
+
+      const CATEGORIES = [
+        { id: 'food', emoji: '🍜', name: '餐飲美食', short: '餐飲', color: '#C8342B' },
+        { id: 'transport', emoji: '🚃', name: '交通移動', short: '交通', color: '#3D6AA8' },
+        { id: 'shopping', emoji: '🛍️', name: '購物伴手禮', short: '購物', color: '#A37A1F' },
+        { id: 'konbini', emoji: '🏪', name: '超商零食', short: '超商', color: '#4F8A5B' },
+        { id: 'hotel', emoji: '🏨', name: '住宿', short: '住宿', color: '#232C5C' },
+        { id: 'ticket', emoji: '🎫', name: '門票體驗', short: '門票', color: '#8A4B38' },
+        { id: 'other', emoji: '📦', name: '其他', short: '其他', color: '#5E5646' }
+      ];
+
+      const SAMPLE_EXPENSES = [
+        {
+          id: 'sample_1',
+          date: '2026-12-25',
+          category: 'transport',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'JPY',
+          amount: 10000,
+          note: "成田特快 N'EX 來回票（2人）",
+          isSample: true,
+          createdAt: 1766620800000
+        },
+        {
+          id: 'sample_2',
+          date: '2026-12-25',
+          category: 'food',
+          payer: '花',
+          splitType: 'split',
+          currency: 'JPY',
+          amount: 3200,
+          note: '一蘭拉麵 新宿店',
+          isSample: true,
+          createdAt: 1766642400000
+        },
+        {
+          id: 'sample_3',
+          date: '2026-12-26',
+          category: 'shopping',
+          payer: '花',
+          splitType: 'hua',
+          currency: 'JPY',
+          amount: 6800,
+          note: '松本清藥妝（花個人戰利品）',
+          isSample: true,
+          createdAt: 1766718000000
+        },
+        {
+          id: 'sample_4',
+          date: '2026-12-26',
+          category: 'ticket',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 1360,
+          note: '晴空塔門票（線上台幣刷卡）',
+          isSample: true,
+          createdAt: 1766732400000
+        }
+      ];
+
+      // ==========================================
+      // 2. State Management & Storage
+      // ==========================================
+      let state = {
+        activeTab: 'overview',
+        rate: DEFAULT_RATE,
+        expenses: []
+      };
+
+      let formDraft = {
+        currency: 'JPY',
+        category: 'food',
+        payer: '娟',
+        splitType: 'split'
+      };
+
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.expenses)) {
+              state.expenses = parsed.expenses;
+              state.rate = (typeof parsed.rate === 'number' && parsed.rate > 0) ? parsed.rate : DEFAULT_RATE;
+              return;
+            }
+          }
+        } catch (err) {
+          // Fallback silently if localStorage is blocked
+        }
+        state.rate = DEFAULT_RATE;
+        state.expenses = SAMPLE_EXPENSES.map(function (item) { return Object.assign({}, item); });
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: 1,
+            rate: state.rate,
+            expenses: state.expenses
+          }));
+        } catch (err) {
+          // Ignore storage quota / sandbox restriction errors
+        }
+      }
+
+      // ==========================================
+      // 3. Formatting & Math Helpers
+      // ==========================================
+      function toTWD(amount, currency) {
+        const val = Number(amount) || 0;
+        return currency === 'JPY' ? val * state.rate : val;
+      }
+
+      function toJPY(amount, currency) {
+        const val = Number(amount) || 0;
+        if (currency === 'JPY') return val;
+        return state.rate > 0 ? val / state.rate : 0;
+      }
+
+      function fmtTWD(val) {
+        const rounded = Math.round(Number(val) || 0);
+        return 'NT$ ' + rounded.toLocaleString('en-US');
+      }
+
+      function fmtJPY(val) {
+        const rounded = Math.round(Number(val) || 0);
+        return '¥' + rounded.toLocaleString('en-US');
+      }
+
+      function fmtOriginal(amount, currency) {
+        const num = Number(amount) || 0;
+        const formatted = Number.isInteger(num)
+          ? num.toLocaleString('en-US')
+          : num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        return currency === 'JPY' ? ('¥' + formatted) : ('NT$ ' + formatted);
+      }
+
+      function getCategory(id) {
+        return CATEGORIES.find(function (c) { return c.id === id; }) || CATEGORIES[CATEGORIES.length - 1];
+      }
+
+      function getTabInfo(id) {
+        return TABS.find(function (t) { return t.id === id; }) || TABS[0];
+      }
+
+      function getSplitLabel(splitType) {
+        if (splitType === 'juan') return '娟個人';
+        if (splitType === 'hua') return '花個人';
+        return '兩人均分';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function computeTotals(list) {
+        let rawJPY = 0;
+        let rawTWD = 0;
+        let totalTWD = 0;
+        let totalJPY = 0;
+
+        let juanPaidTWD = 0;
+        let huaPaidTWD = 0;
+        let juanShareTWD = 0;
+        let huaShareTWD = 0;
+
+        const byCategory = {};
+        CATEGORIES.forEach(function (c) { byCategory[c.id] = 0; });
+
+        list.forEach(function (item) {
+          const amt = Number(item.amount) || 0;
+          if (item.currency === 'JPY') rawJPY += amt;
+          else rawTWD += amt;
+
+          const twd = toTWD(amt, item.currency);
+          const jpy = toJPY(amt, item.currency);
+          totalTWD += twd;
+          totalJPY += jpy;
+
+          if (item.payer === '娟') juanPaidTWD += twd;
+          else huaPaidTWD += twd;
+
+          if (item.splitType === 'juan') {
+            juanShareTWD += twd;
+          } else if (item.splitType === 'hua') {
+            huaShareTWD += twd;
+          } else {
+            juanShareTWD += twd / 2;
+            huaShareTWD += twd / 2;
+          }
+
+          if (byCategory[item.category] !== undefined) {
+            byCategory[item.category] += twd;
+          } else {
+            byCategory.other += twd;
+          }
+        });
+
+        const netJuanTWD = juanPaidTWD - juanShareTWD;
+
+        return {
+          rawJPY: rawJPY,
+          rawTWD: rawTWD,
+          totalTWD: totalTWD,
+          totalJPY: totalJPY,
+          juanPaidTWD: juanPaidTWD,
+          huaPaidTWD: huaPaidTWD,
+          juanShareTWD: juanShareTWD,
+          huaShareTWD: huaShareTWD,
+          netJuanTWD: netJuanTWD,
+          byCategory: byCategory
+        };
+      }
+
+      // ==========================================
+      // 4. UI Rendering (Winter Express Aesthetic)
+      // ==========================================
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2600);
+      }
+
+      function renderHeader() {
+        document.getElementById('header-rate-value').textContent = 'NT$' + state.rate;
+
+        const hasSamples = state.expenses.some(function (e) { return e.isSample; });
+        const banner = document.getElementById('sample-banner');
+        if (hasSamples) banner.classList.remove('hidden');
+        else banner.classList.add('hidden');
+      }
+
+      function renderTabs() {
+        const container = document.getElementById('date-tabs');
+        const counts = {};
+        state.expenses.forEach(function (e) {
+          counts[e.date] = (counts[e.date] || 0) + 1;
+        });
+
+        container.innerHTML = TABS.map(function (tab) {
+          const isActive = state.activeTab === tab.id;
+          const isNYE = tab.id === '2026-12-31';
+          const count = tab.id === 'overview' ? state.expenses.length : (counts[tab.id] || 0);
+
+          let tabClass = '';
+          if (isActive) {
+            tabClass = 'bg-ticket text-ink border-vermilion shadow-md -translate-y-0.5';
+          } else if (isNYE) {
+            tabClass = 'bg-night2/85 text-gold border-gold/60 hover:bg-night2';
+          } else {
+            tabClass = 'bg-night2/60 text-snow/80 border-snow/15 hover:border-gold/40 hover:text-snow';
+          }
+
+          const subClass = isActive
+            ? 'text-vermilion font-bold'
+            : (isNYE ? 'text-gold' : 'text-snow/50');
+
+          const dotHtml = (tab.id !== 'overview' && count > 0)
+            ? '<span class="w-1.5 h-1.5 rounded-full bg-vermilion absolute top-1.5 right-1.5"></span>'
+            : '';
+
+          return (
+            '<button type="button" data-tab-id="' + tab.id + '" class="tab-btn relative shrink-0 px-3.5 py-1.5 rounded-xl border transition flex flex-col items-center justify-center min-w-[60px] ' + tabClass + '">' +
+              dotHtml +
+              '<span class="font-mono text-xs font-semibold leading-tight">' + tab.label + '</span>' +
+              '<span class="text-[10px] leading-tight mt-0.5 ' + subClass + '">' + tab.sub + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderExpenseItemHtml(item, idx) {
+        const cat = getCategory(item.category);
+        const origStr = fmtOriginal(item.amount, item.currency);
+        const altStr = item.currency === 'JPY'
+          ? ('≈ ' + fmtTWD(toTWD(item.amount, 'JPY')))
+          : ('≈ ' + fmtJPY(toJPY(item.amount, 'TWD')));
+
+        const payerClass = item.payer === '娟'
+          ? 'bg-railBlue text-snow'
+          : 'bg-vermilion text-snow';
+
+        const splitClass = item.splitType === 'split'
+          ? 'bg-railGreen text-snow'
+          : 'bg-transparent text-ink border border-ink/55';
+
+        const titleText = item.note ? escapeHtml(item.note) : cat.name;
+        const sampleBadge = item.isSample
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded border border-vermilion/60 text-vermilion font-bold">範例</span>'
+          : '';
+        const tiltClass = (idx % 2 === 0) ? 'ticket-tilt-l' : 'ticket-tilt-r';
+
+        return (
+          '<article class="ticket-card ' + tiltClass + '">' +
+            '<div class="p-3.5">' +
+              '<div class="flex items-start gap-3">' +
+                '<div class="w-10 h-10 rounded-xl bg-ticket2 border border-ink/15 flex items-center justify-center text-xl shrink-0" aria-hidden="true">' + cat.emoji + '</div>' +
+                '<div class="flex-1 min-w-0">' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div class="min-w-0">' +
+                      '<h3 class="text-sm font-black text-ink leading-snug break-words">' + titleText + '</h3>' +
+                      '<div class="flex items-center flex-wrap gap-1.5 mt-1">' +
+                        '<span class="text-[11px] font-medium text-ink/60">' + cat.name + '</span>' +
+                        sampleBadge +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="text-right shrink-0">' +
+                      '<div class="num text-base font-bold text-ink leading-tight">' + origStr + '</div>' +
+                      '<div class="num text-[11px] font-medium text-vermilion mt-0.5">' + altStr + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="bg-ticket2/75 px-3.5 py-2 ticket-dash flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md ' + payerClass + '">' + item.payer + ' 付</span>' +
+                '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md ' + splitClass + '">' + getSplitLabel(item.splitType) + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '" class="px-2.5 py-1 rounded-lg text-xs font-bold text-ink/75 hover:bg-ink hover:text-snow transition">編輯</button>' +
+                '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '" class="px-2.5 py-1 rounded-lg text-xs font-bold text-vermilion hover:bg-vermilion hover:text-snow transition">刪除</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderOverview() {
+        const totals = computeTotals(state.expenses);
+        const absDiffTWD = Math.abs(totals.netJuanTWD);
+        const absDiffJPY = state.rate > 0 ? absDiffTWD / state.rate : 0;
+
+        let settlementHtml = '';
+        if (Math.round(absDiffTWD) === 0) {
+          settlementHtml =
+            '<div class="mt-3.5 p-3.5 rounded-xl bg-ticket2 border-2 border-dashed border-railGreen/60 flex items-center justify-between gap-3">' +
+              '<p class="text-sm font-black text-railGreen">兩人目前完全扯平，無需轉帳！</p>' +
+              '<div class="w-11 h-11 shrink-0 rounded-full border-2 border-railGreen text-railGreen flex items-center justify-center text-[11px] font-black -rotate-12">清帳</div>' +
+            '</div>';
+        } else if (totals.netJuanTWD > 0) {
+          settlementHtml =
+            '<div class="mt-3.5 p-3.5 rounded-xl bg-ticket2 border-2 border-vermilion/45 flex items-center justify-between gap-3">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.15em] text-vermilion font-bold uppercase">SETTLEMENT</div>' +
+                '<div class="text-sm font-black text-ink mt-0.5 flex items-baseline flex-wrap gap-1">' +
+                  '<span class="text-vermilion">花</span> 需轉帳給 <span class="text-railBlue">娟</span>' +
+                  '<span class="num text-lg text-vermilion ml-1">' + fmtTWD(absDiffTWD) + '</span>' +
+                  '<span class="num text-xs font-medium text-ink/65">（約 ' + fmtJPY(absDiffJPY) + '）</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hanko-stamp w-12 h-12 shrink-0 flex flex-col items-center justify-center text-[10px] font-black leading-tight">' +
+                '<span>結算</span><span>印</span>' +
+              '</div>' +
+            '</div>';
+        } else {
+          settlementHtml =
+            '<div class="mt-3.5 p-3.5 rounded-xl bg-ticket2 border-2 border-vermilion/45 flex items-center justify-between gap-3">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.15em] text-vermilion font-bold uppercase">SETTLEMENT</div>' +
+                '<div class="text-sm font-black text-ink mt-0.5 flex items-baseline flex-wrap gap-1">' +
+                  '<span class="text-railBlue">娟</span> 需轉帳給 <span class="text-vermilion">花</span>' +
+                  '<span class="num text-lg text-vermilion ml-1">' + fmtTWD(absDiffTWD) + '</span>' +
+                  '<span class="num text-xs font-medium text-ink/65">（約 ' + fmtJPY(absDiffJPY) + '）</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hanko-stamp w-12 h-12 shrink-0 flex flex-col items-center justify-center text-[10px] font-black leading-tight">' +
+                '<span>結算</span><span>印</span>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // Category Progress Bars (on beige ticket — ink & high-contrast rail colors, zero gold text!)
+        const sortedCats = CATEGORIES.map(function (c) {
+          const twd = totals.byCategory[c.id] || 0;
+          const pct = totals.totalTWD > 0 ? (twd / totals.totalTWD) * 100 : 0;
+          return Object.assign({}, c, { twd: twd, jpy: toJPY(twd, 'TWD'), pct: pct });
+        }).sort(function (a, b) { return b.twd - a.twd; });
+
+        const catBarsHtml = totals.totalTWD <= 0
+          ? '<p class="text-xs text-ink/50 text-center py-4">尚無消費紀錄</p>'
+          : sortedCats.map(function (c) {
+              const pctText = c.pct.toFixed(1) + '%';
+              const barWidth = c.twd > 0 ? Math.max(c.pct, 2) : 0;
+              return (
+                '<div class="space-y-1">' +
+                  '<div class="flex items-center justify-between text-xs">' +
+                    '<div class="flex items-center gap-1.5 font-bold text-ink">' +
+                      '<span>' + c.emoji + '</span>' +
+                      '<span>' + c.name + '</span>' +
+                    '</div>' +
+                    '<div class="num text-right">' +
+                      '<span class="font-bold text-ink">' + fmtTWD(c.twd) + '</span>' +
+                      '<span class="text-[11px] text-ink/55 ml-1.5">(' + pctText + ')</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="w-full h-2 rounded-full bg-ticket2 overflow-hidden">' +
+                    '<div class="h-full rounded-full transition-all duration-300" style="width:' + barWidth + '%; background-color:' + c.color + ';"></div>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+        // Daily Spending Bar Chart (on dark night card with Gold bars — authentic Winter Express!)
+        const dailyTotals = DAY_TABS.map(function (d) {
+          const dayItems = state.expenses.filter(function (e) { return e.date === d.id; });
+          const t = computeTotals(dayItems);
+          return { id: d.id, label: d.label, twd: t.totalTWD, count: dayItems.length };
+        });
+        const maxDayTWD = dailyTotals.reduce(function (m, d) { return Math.max(m, d.twd); }, 0);
+
+        const dailyChartHtml = dailyTotals.map(function (d) {
+          const heightPct = maxDayTWD > 0 ? Math.max((d.twd / maxDayTWD) * 100, d.twd > 0 ? 10 : 3) : 3;
+          const barColor = d.twd > 0 ? 'bg-gold group-hover:bg-vermilion' : 'bg-snow/15';
+          const isNYE = d.id === '2026-12-31';
+          const labelColor = isNYE ? 'text-gold font-bold' : 'text-snow/65 group-hover:text-gold';
+          return (
+            '<button type="button" data-jump-tab="' + d.id + '" class="group flex-1 min-w-[26px] flex flex-col items-center gap-1.5 focus:outline-none" title="' + d.label + '：' + fmtTWD(d.twd) + '">' +
+              '<div class="w-full h-24 flex items-end justify-center">' +
+                '<div class="w-3.5 sm:w-4 rounded-t-sm transition-all ' + barColor + '" style="height:' + heightPct + '%;"></div>' +
+              '</div>' +
+              '<span class="font-mono text-[10px] leading-none ' + labelColor + '">' + d.label.replace('12/', '') + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const hasSamples = state.expenses.some(function (e) { return e.isSample; });
+
+        return (
+          // 1. Cover Main Ticket (乘車券)
+          '<section class="ticket-card ticket-tilt-l">' +
+            '<div class="ticket-stripe"></div>' +
+            '<div class="ticket-notch-left" aria-hidden="true"></div>' +
+            '<div class="ticket-notch-right" aria-hidden="true"></div>' +
+
+            '<div class="p-5 relative">' +
+              // Circular Red Date Stamp
+              '<div class="hanko-stamp absolute top-4 right-4 w-16 h-16 flex flex-col items-center justify-center text-center leading-tight pointer-events-none">' +
+                '<span class="font-mono text-[9px] font-bold">2026</span>' +
+                '<span class="font-mono text-[11px] font-black border-y border-vermilion/70 px-1 my-0.5">12.31</span>' +
+                '<span class="text-[9px] font-black">跨年</span>' +
+              '</div>' +
+
+              '<div class="font-mono text-[11px] tracking-[0.18em] text-vermilion font-bold uppercase">' +
+                '乘車券　WINTER EXPRESS' +
+              '</div>' +
+              '<div class="font-mono text-[10px] text-ink/55 mt-0.5">' +
+                'No. 2026-1225 ・ 有效 11 日間 ・ 共 ' + state.expenses.length + ' 筆' +
+              '</div>' +
+
+              '<div class="mt-3 pr-16">' +
+                '<div class="text-xs font-bold text-ink/70">行程總花費（折合台幣）</div>' +
+                '<div class="disp-num text-4xl font-bold text-ink tracking-tight mt-0.5">' + fmtTWD(totals.totalTWD) + '</div>' +
+                '<div class="num text-xs font-bold text-vermilion mt-1">折合日幣約 ' + fmtJPY(totals.totalJPY) + '（匯率 ' + state.rate + '）</div>' +
+              '</div>' +
+            '</div>' +
+
+            // Stub section
+            '<div class="bg-ticket2/85 px-5 py-3 ticket-dash grid grid-cols-2 gap-3 text-xs">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] text-ink/60 uppercase">RAW JPY SPENT</div>' +
+                '<div class="text-[11px] font-bold text-ink/75">原始日幣花費</div>' +
+                '<div class="num font-bold text-base text-ink mt-0.5">' + fmtJPY(totals.rawJPY) + '</div>' +
+              '</div>' +
+              '<div class="border-l border-dashed border-ink/20 pl-3">' +
+                '<div class="font-mono text-[10px] text-ink/60 uppercase">RAW TWD SPENT</div>' +
+                '<div class="text-[11px] font-bold text-ink/75">原始台幣花費</div>' +
+                '<div class="num font-bold text-base text-ink mt-0.5">' + fmtTWD(totals.rawTWD) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          // 2. Dual-Person Settlement Ticket
+          '<section class="ticket-card ticket-tilt-r p-4">' +
+            '<div class="flex items-center justify-between mb-3">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.16em] text-vermilion font-bold uppercase">FARE SPLIT</div>' +
+                '<h2 class="text-sm font-black text-ink">付款與拆帳結算</h2>' +
+              '</div>' +
+              '<span class="text-[11px] text-ink/55 font-medium">依均分／個人計算</span>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-2 gap-2.5">' +
+              // 娟 Stub
+              '<div class="rounded-xl p-3 bg-ticket2/70 border border-ink/15">' +
+                '<div class="flex items-center gap-1.5 mb-2">' +
+                  '<span class="w-5 h-5 rounded-full bg-railBlue text-snow text-[11px] font-bold flex items-center justify-center">娟</span>' +
+                  '<span class="text-xs font-black text-ink">娟 的帳務</span>' +
+                '</div>' +
+                '<div class="space-y-1.5 text-xs">' +
+                  '<div class="flex justify-between items-baseline">' +
+                    '<span class="text-ink/65">實際先付</span>' +
+                    '<span class="num font-bold text-ink">' + fmtTWD(totals.juanPaidTWD) + '</span>' +
+                  '</div>' +
+                  '<div class="flex justify-between items-baseline">' +
+                    '<span class="text-ink/65">應負擔額</span>' +
+                    '<span class="num font-bold text-railBlue">' + fmtTWD(totals.juanShareTWD) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              // 花 Stub
+              '<div class="rounded-xl p-3 bg-ticket2/70 border border-ink/15">' +
+                '<div class="flex items-center gap-1.5 mb-2">' +
+                  '<span class="w-5 h-5 rounded-full bg-vermilion text-snow text-[11px] font-bold flex items-center justify-center">花</span>' +
+                  '<span class="text-xs font-black text-ink">花 的帳務</span>' +
+                '</div>' +
+                '<div class="space-y-1.5 text-xs">' +
+                  '<div class="flex justify-between items-baseline">' +
+                    '<span class="text-ink/65">實際先付</span>' +
+                    '<span class="num font-bold text-ink">' + fmtTWD(totals.huaPaidTWD) + '</span>' +
+                  '</div>' +
+                  '<div class="flex justify-between items-baseline">' +
+                    '<span class="text-ink/65">應負擔額</span>' +
+                    '<span class="num font-bold text-vermilion">' + fmtTWD(totals.huaShareTWD) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            settlementHtml +
+          '</section>' +
+
+          // 3. Daily Spending Bar Chart (Night Background + Gold Bars)
+          '<section class="rounded-2xl p-4 bg-night2/70 border border-gold/25 shadow-lg">' +
+            '<div class="flex items-center justify-between mb-2">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.18em] text-gold uppercase">DAILY TIMETABLE</div>' +
+                '<h2 class="text-sm font-bold text-snow">每日花費分佈</h2>' +
+              '</div>' +
+              '<span class="text-[11px] text-snow/60">點選長條看該日票根</span>' +
+            '</div>' +
+            '<div class="flex items-end justify-between gap-1 pt-2 overflow-x-auto no-scrollbar">' +
+              dailyChartHtml +
+            '</div>' +
+          '</section>' +
+
+          // 4. Category Breakdown Ticket
+          '<section class="ticket-card p-4">' +
+            '<div class="flex items-center justify-between mb-3">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.16em] text-vermilion font-bold uppercase">CATEGORY BREAKDOWN</div>' +
+                '<h2 class="text-sm font-black text-ink">分類支出統計</h2>' +
+              '</div>' +
+              '<span class="text-[11px] text-ink/55">折合台幣</span>' +
+            '</div>' +
+            '<div class="space-y-3">' + catBarsHtml + '</div>' +
+          '</section>' +
+
+          // 5. Share & Backup Tools (Night Card with Gold Accents)
+          '<section class="rounded-2xl p-4 bg-night2/70 border border-snow/15 space-y-3">' +
+            '<div class="flex items-center justify-between">' +
+              '<div>' +
+                '<div class="font-mono text-[10px] tracking-[0.18em] text-gold uppercase">EXPORT &amp; BACKUP</div>' +
+                '<h2 class="text-sm font-bold text-snow">分享與資料備份</h2>' +
+              '</div>' +
+              '<span class="text-[11px] text-snow/55">瀏覽器自動存檔</span>' +
+            '</div>' +
+            '<button id="btn-copy-summary" type="button" class="w-full py-3 px-4 rounded-xl bg-gold hover:bg-gold/90 active:scale-[0.99] transition text-ink font-black text-xs flex items-center justify-center gap-2 shadow-sm">' +
+              '<span>📋</span><span>複製文字版總結（可直接貼 LINE 群組）</span>' +
+            '</button>' +
+            '<div class="grid grid-cols-3 gap-2">' +
+              '<button id="btn-export-csv" type="button" class="py-2.5 px-2 rounded-xl bg-night/80 hover:bg-night active:scale-95 transition border border-snow/20 text-snow text-xs font-bold">匯出 CSV</button>' +
+              '<button id="btn-export-json" type="button" class="py-2.5 px-2 rounded-xl bg-night/80 hover:bg-night active:scale-95 transition border border-snow/20 text-snow text-xs font-bold">匯出 JSON</button>' +
+              '<button id="btn-import-json" type="button" class="py-2.5 px-2 rounded-xl bg-night/80 hover:bg-night active:scale-95 transition border border-snow/20 text-snow text-xs font-bold">匯入 JSON</button>' +
+            '</div>' +
+            (hasSamples
+              ? '<button id="btn-clear-samples-tools" type="button" class="w-full py-2 rounded-xl text-xs font-bold text-gold hover:bg-gold/10 transition">🧹 清空範例資料</button>'
+              : '') +
+          '</section>'
+        );
+      }
+
+      function renderDayView(dayId) {
+        const tabInfo = getTabInfo(dayId);
+        const isNYE = dayId === '2026-12-31';
+        const dayExpenses = state.expenses
+          .filter(function (e) { return e.date === dayId; })
+          .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+        const totals = computeTotals(dayExpenses);
+
+        const listHtml = dayExpenses.length === 0
+          ? (
+              '<div class="rounded-2xl p-8 bg-night2/60 border-2 border-dashed border-gold/30 text-center space-y-2.5">' +
+                '<div class="text-3xl" aria-hidden="true">🎫</div>' +
+                '<div class="text-sm font-bold text-snow">這一天還沒有消費票根</div>' +
+                '<p class="text-xs text-snow/60">點選下方按鈕或右下角「＋ 記一筆」蓋上第一筆紀錄</p>' +
+                '<button type="button" id="btn-empty-add" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold hover:bg-gold/90 text-ink text-xs font-black transition">' +
+                  '<span>＋</span><span>新增 ' + tabInfo.label + ' 消費</span>' +
+                '</button>' +
+              '</div>'
+            )
+          : '<div class="space-y-3">' + dayExpenses.map(function (item, idx) {
+              return renderExpenseItemHtml(item, idx);
+            }).join('') + '</div>';
+
+        const nyeBorder = isNYE ? ' ring-2 ring-gold' : '';
+
+        return (
+          // Day Summary Ticket Card
+          '<section class="ticket-card' + nyeBorder + '">' +
+            '<div class="ticket-stripe"></div>' +
+            '<div class="p-4 flex items-center justify-between gap-2">' +
+              '<div>' +
+                '<div class="font-mono text-[11px] tracking-[0.16em] text-vermilion font-bold uppercase">' + tabInfo.code + '</div>' +
+                '<div class="text-sm font-black text-ink mt-0.5">' + tabInfo.fullLabel + '</div>' +
+                '<div class="text-[11px] text-ink/60 mt-0.5">當日共 ' + dayExpenses.length + ' 筆消費</div>' +
+              '</div>' +
+              '<div class="text-right shrink-0">' +
+                '<div class="disp-num text-2xl font-bold text-ink">' + fmtTWD(totals.totalTWD) + '</div>' +
+                '<div class="num text-xs font-bold text-vermilion">≈ ' + fmtJPY(totals.totalJPY) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-ticket2/80 px-4 py-2.5 ticket-dash flex items-center justify-between text-xs text-ink/75">' +
+              '<span class="font-bold">原幣明細</span>' +
+              '<div class="num flex items-center gap-2 font-bold text-ink">' +
+                '<span>日幣 ' + fmtJPY(totals.rawJPY) + '</span>' +
+                '<span class="text-ink/30">|</span>' +
+                '<span>台幣 ' + fmtTWD(totals.rawTWD) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          // Day Expense List
+          '<section class="space-y-3">' +
+            listHtml +
+          '</section>'
+        );
+      }
+
+      function renderApp() {
+        renderHeader();
+        renderTabs();
+        const main = document.getElementById('main-content');
+        if (state.activeTab === 'overview') {
+          main.innerHTML = renderOverview();
+        } else {
+          main.innerHTML = renderDayView(state.activeTab);
+        }
+      }
+
+      // ==========================================
+      // 5. Modal & Form Logic
+      // ==========================================
+      function populateStaticFormOptions() {
+        const datePills = document.getElementById('form-date-pills');
+        datePills.innerHTML = DAY_TABS.map(function (t) {
+          return (
+            '<button type="button" data-form-date="' + t.id + '" class="form-date-pill shrink-0 px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition">' +
+              t.label +
+            '</button>'
+          );
+        }).join('');
+
+        const catContainer = document.getElementById('form-categories');
+        catContainer.innerHTML = CATEGORIES.map(function (c) {
+          return (
+            '<button type="button" data-category="' + c.id + '" class="cat-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border-2 transition">' +
+              '<span class="text-base leading-none">' + c.emoji + '</span>' +
+              '<span class="text-xs font-bold leading-tight">' + c.short + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function syncFormButtonStates() {
+        document.querySelectorAll('.currency-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-currency') === formDraft.currency;
+          btn.className = 'currency-btn px-3 py-1 rounded-lg text-xs font-bold font-mono transition ' +
+            (active ? 'bg-vermilion text-snow shadow-xs' : 'text-ink/60 hover:text-ink');
+        });
+        document.getElementById('form-currency-prefix').textContent = formDraft.currency === 'JPY' ? '¥' : 'NT$';
+
+        document.querySelectorAll('.cat-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-category') === formDraft.category;
+          btn.className = 'cat-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border-2 transition ' +
+            (active ? 'bg-night text-gold border-night shadow-xs' : 'bg-snow/75 border-ink/15 text-ink hover:border-ink/40');
+        });
+
+        document.querySelectorAll('.payer-btn').forEach(function (btn) {
+          const payer = btn.getAttribute('data-payer');
+          const active = payer === formDraft.payer;
+          let activeStyle = payer === '娟'
+            ? 'bg-railBlue/15 border-railBlue text-ink'
+            : 'bg-vermilion/15 border-vermilion text-ink';
+          btn.className = 'payer-btn py-3 rounded-xl border-2 text-sm font-bold transition flex items-center justify-center gap-2 ' +
+            (active ? activeStyle : 'bg-snow/65 border-ink/15 text-ink/60 hover:border-ink/35');
+        });
+
+        document.querySelectorAll('.split-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-split') === formDraft.splitType;
+          btn.className = 'split-btn py-2 px-1.5 rounded-xl border-2 text-xs font-bold transition ' +
+            (active ? 'bg-night text-gold border-night' : 'bg-snow/65 border-ink/15 text-ink/65 hover:border-ink/35');
+        });
+
+        const selectedDate = document.getElementById('form-date').value;
+        document.querySelectorAll('.form-date-pill').forEach(function (btn) {
+          const active = btn.getAttribute('data-form-date') === selectedDate;
+          btn.className = 'form-date-pill shrink-0 px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition ' +
+            (active ? 'bg-night text-gold border-night' : 'bg-snow/75 border-ink/20 text-ink/75');
+        });
+
+        updateAmountPreview();
+      }
+
+      function updateAmountPreview() {
+        const rawVal = parseFloat(document.getElementById('form-amount').value);
+        const preview = document.getElementById('form-converted-preview');
+        if (!rawVal || rawVal <= 0 || isNaN(rawVal)) {
+          preview.textContent = formDraft.currency === 'JPY' ? '≈ NT$ 0' : '≈ ¥0';
+          return;
+        }
+        if (formDraft.currency === 'JPY') {
+          preview.textContent = '≈ ' + fmtTWD(toTWD(rawVal, 'JPY'));
+        } else {
+          preview.textContent = '≈ ' + fmtJPY(toJPY(rawVal, 'TWD'));
+        }
+      }
+
+      function openExpenseModal(editItem) {
+        const modal = document.getElementById('expense-modal');
+        const titleEl = document.getElementById('expense-modal-title');
+        const submitBtn = document.getElementById('btn-submit-expense');
+
+        if (editItem) {
+          titleEl.textContent = '編輯消費票根';
+          submitBtn.textContent = '更新這筆消費';
+          document.getElementById('form-id').value = editItem.id;
+          document.getElementById('form-date').value = editItem.date;
+          document.getElementById('form-amount').value = editItem.amount;
+          document.getElementById('form-note').value = editItem.note || '';
+          formDraft.currency = editItem.currency || 'JPY';
+          formDraft.category = editItem.category || 'food';
+          formDraft.payer = editItem.payer || '娟';
+          formDraft.splitType = editItem.splitType || 'split';
+        } else {
+          titleEl.textContent = '新增一筆消費';
+          submitBtn.textContent = '儲存這筆消費';
+          document.getElementById('form-id').value = '';
+          const defaultDate = state.activeTab === 'overview' ? '2026-12-25' : state.activeTab;
+          document.getElementById('form-date').value = defaultDate;
+          document.getElementById('form-amount').value = '';
+          document.getElementById('form-note').value = '';
+          formDraft.currency = defaultDate === 'pre' ? 'TWD' : 'JPY';
+          formDraft.category = 'food';
+          formDraft.payer = '娟';
+          formDraft.splitType = 'split';
+        }
+
+        syncFormButtonStates();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const activeDatePill = document.querySelector('.form-date-pill[data-form-date="' + document.getElementById('form-date').value + '"]');
+        if (activeDatePill) {
+          setTimeout(function () {
+            activeDatePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }, 80);
+        }
+      }
+
+      function closeExpenseModal() {
+        const modal = document.getElementById('expense-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openRateModal() {
+        document.getElementById('rate-input').value = state.rate;
+        const modal = document.getElementById('rate-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeRateModal() {
+        const modal = document.getElementById('rate-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onOk;
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      // ==========================================
+      // 6. Export, Import & LINE Summary Copy
+      // ==========================================
+      function buildLineSummaryText() {
+        const totals = computeTotals(state.expenses);
+        const absDiffTWD = Math.abs(totals.netJuanTWD);
+        const absDiffJPY = state.rate > 0 ? absDiffTWD / state.rate : 0;
+
+        let settleLine = '✨ 結算：兩人已完全扯平，無需轉帳！';
+        if (Math.round(absDiffTWD) > 0) {
+          if (totals.netJuanTWD > 0) {
+            settleLine = '💰 結算：花 需轉帳給 娟 ' + fmtTWD(absDiffTWD) + '（約 ' + fmtJPY(absDiffJPY) + '）';
+          } else {
+            settleLine = '💰 結算：娟 需轉帳給 花 ' + fmtTWD(absDiffTWD) + '（約 ' + fmtJPY(absDiffJPY) + '）';
+          }
+        }
+
+        const lines = [
+          '🎫 雪夜車票・日本跨年旅費結算（娟 & 花）',
+          '行程：2026/12/25 – 2027/01/04',
+          '參考匯率：1 JPY = ' + state.rate + ' TWD',
+          '━━━━━━━━━━━━━━',
+          '【行程總花費】',
+          '• 總計：' + fmtTWD(totals.totalTWD) + '（約 ' + fmtJPY(totals.totalJPY) + '）',
+          '• 原始花費：日幣 ' + fmtJPY(totals.rawJPY) + ' ＋ 台幣 ' + fmtTWD(totals.rawTWD),
+          '',
+          '【雙人付款與拆帳】',
+          '• 娟：先付 ' + fmtTWD(totals.juanPaidTWD) + ' ／ 應負擔 ' + fmtTWD(totals.juanShareTWD),
+          '• 花：先付 ' + fmtTWD(totals.huaPaidTWD) + ' ／ 應負擔 ' + fmtTWD(totals.huaShareTWD),
+          settleLine,
+          '━━━━━━━━━━━━━━',
+          '【每日花費明細】'
+        ];
+
+        let hasAnyDay = false;
+        DAY_TABS.forEach(function (d) {
+          const items = state.expenses.filter(function (e) { return e.date === d.id; });
+          if (items.length === 0) return;
+          hasAnyDay = true;
+          const dt = computeTotals(items);
+          lines.push('▸ ' + d.label + '（' + d.sub + '）小計 ' + fmtTWD(dt.totalTWD));
+          items.forEach(function (item) {
+            const cat = getCategory(item.category);
+            const label = item.note ? item.note : cat.name;
+            lines.push('  ' + cat.emoji + ' ' + label + '：' + fmtOriginal(item.amount, item.currency) + '（' + item.payer + '付／' + getSplitLabel(item.splitType) + '）');
+          });
+        });
+
+        if (!hasAnyDay) {
+          lines.push('（目前尚無任何消費紀錄）');
+        }
+
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已複製文字版總結，可直接貼到 LINE！');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製文字版總結，可直接貼到 LINE！');
+        } catch (err) {
+          showToast('複製失敗，請改用匯出功能');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function exportCSV() {
+        const headers = ['日期', '分類', '備註', '付款人', '分帳方式', '原始幣別', '原始金額', '折合台幣(TWD)', '折合日幣(JPY)', '匯率'];
+        const rows = [headers.join(',')];
+
+        state.expenses.forEach(function (item) {
+          const cat = getCategory(item.category);
+          const dateLabel = getTabInfo(item.date).label;
+          const cols = [
+            dateLabel,
+            cat.name,
+            item.note || '',
+            item.payer,
+            getSplitLabel(item.splitType),
+            item.currency,
+            item.amount,
+            Math.round(toTWD(item.amount, item.currency)),
+            Math.round(toJPY(item.amount, item.currency)),
+            state.rate
+          ].map(function (v) {
+            return '"' + String(v).replace(/"/g, '""') + '"';
+          });
+          rows.push(cols.join(','));
+        });
+
+        const csvContent = '\uFEFF' + rows.join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(blob, '日本旅遊記帳_娟花_2026.csv');
+        showToast('已匯出 CSV 檔案');
+      }
+
+      function exportJSON() {
+        const payload = {
+          app: 'japan-trip-ledger-juan-hua',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          rate: state.rate,
+          expenses: state.expenses
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+        triggerDownload(blob, '日本旅遊記帳備份_娟花.json');
+        showToast('已匯出 JSON 備份檔');
+      }
+
+      function handleImportJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || !Array.isArray(data.expenses)) {
+              showToast('檔案格式不正確，請選擇本工具匯出的 JSON');
+              return;
+            }
+            const validDayIds = DAY_TABS.map(function (t) { return t.id; });
+            const cleaned = data.expenses.filter(function (item) {
+              return item && typeof item.amount === 'number' && item.amount > 0;
+            }).map(function (item, idx) {
+              return {
+                id: item.id || ('imp_' + Date.now() + '_' + idx),
+                date: validDayIds.indexOf(item.date) !== -1 ? item.date : '2026-12-25',
+                category: item.category || 'other',
+                payer: item.payer === '花' ? '花' : '娟',
+                splitType: (item.splitType === 'juan' || item.splitType === 'hua') ? item.splitType : 'split',
+                currency: item.currency === 'TWD' ? 'TWD' : 'JPY',
+                amount: Number(item.amount),
+                note: String(item.note || ''),
+                isSample: Boolean(item.isSample),
+                createdAt: item.createdAt || Date.now()
+              };
+            });
+
+            if (typeof data.rate === 'number' && data.rate > 0) {
+              state.rate = data.rate;
+            }
+            state.expenses = cleaned;
+            saveState();
+            renderApp();
+            showToast('成功匯入 ' + cleaned.length + ' 筆消費紀錄！');
+          } catch (err) {
+            showToast('讀取 JSON 失敗，請確認檔案未損毀');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function requestClearSamples() {
+        openConfirm(
+          '清空範例資料？',
+          '這會移除所有預設的範例票根（不會刪除您自己新增的消費），讓您乾淨開始正式記帳。',
+          function () {
+            const before = state.expenses.length;
+            state.expenses = state.expenses.filter(function (e) { return !e.isSample; });
+            saveState();
+            renderApp();
+            const removed = before - state.expenses.length;
+            showToast('已清空 ' + removed + ' 筆範例資料');
+          }
+        );
+      }
+
+      // ==========================================
+      // 7. Event Listeners
+      // ==========================================
+      function bindEvents() {
+        document.getElementById('date-tabs').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-tab-id]');
+          if (!btn) return;
+          state.activeTab = btn.getAttribute('data-tab-id');
+          renderApp();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
+        document.getElementById('main-content').addEventListener('click', function (e) {
+          const editBtn = e.target.closest('[data-action="edit"]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-id');
+            const target = state.expenses.find(function (item) { return item.id === id; });
+            if (target) openExpenseModal(target);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-action="delete"]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-id');
+            const target = state.expenses.find(function (item) { return item.id === id; });
+            if (!target) return;
+            const desc = target.note || getCategory(target.category).name;
+            openConfirm(
+              '刪除這筆消費？',
+              '確定要刪除「' + desc + '（' + fmtOriginal(target.amount, target.currency) + '）」嗎？',
+              function () {
+                state.expenses = state.expenses.filter(function (item) { return item.id !== id; });
+                saveState();
+                renderApp();
+                showToast('已刪除該筆消費');
+              }
+            );
+            return;
+          }
+
+          const jumpBtn = e.target.closest('[data-jump-tab]');
+          if (jumpBtn) {
+            state.activeTab = jumpBtn.getAttribute('data-jump-tab');
+            renderApp();
+            const activeTabBtn = document.querySelector('[data-tab-id="' + state.activeTab + '"]');
+            if (activeTabBtn) activeTabBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            return;
+          }
+
+          if (e.target.closest('#btn-empty-add')) {
+            openExpenseModal(null);
+            return;
+          }
+          if (e.target.closest('#btn-copy-summary')) {
+            copyTextToClipboard(buildLineSummaryText());
+            return;
+          }
+          if (e.target.closest('#btn-export-csv')) {
+            exportCSV();
+            return;
+          }
+          if (e.target.closest('#btn-export-json')) {
+            exportJSON();
+            return;
+          }
+          if (e.target.closest('#btn-import-json')) {
+            const input = document.getElementById('json-file-input');
+            input.value = '';
+            input.click();
+            return;
+          }
+          if (e.target.closest('#btn-clear-samples-tools')) {
+            requestClearSamples();
+            return;
+          }
+        });
+
+        document.getElementById('btn-open-rate').addEventListener('click', openRateModal);
+        document.getElementById('btn-clear-samples-banner').addEventListener('click', requestClearSamples);
+        document.getElementById('btn-fab-add').addEventListener('click', function () { openExpenseModal(null); });
+
+        document.getElementById('btn-close-expense-modal').addEventListener('click', closeExpenseModal);
+        document.getElementById('expense-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'expense-modal') closeExpenseModal();
+        });
+
+        document.getElementById('form-amount').addEventListener('input', updateAmountPreview);
+
+        document.getElementById('expense-form').addEventListener('click', function (e) {
+          const currBtn = e.target.closest('.currency-btn');
+          if (currBtn) {
+            formDraft.currency = currBtn.getAttribute('data-currency');
+            syncFormButtonStates();
+            return;
+          }
+          const catBtn = e.target.closest('.cat-btn');
+          if (catBtn) {
+            formDraft.category = catBtn.getAttribute('data-category');
+            syncFormButtonStates();
+            return;
+          }
+          const payerBtn = e.target.closest('.payer-btn');
+          if (payerBtn) {
+            formDraft.payer = payerBtn.getAttribute('data-payer');
+            syncFormButtonStates();
+            return;
+          }
+          const splitBtn = e.target.closest('.split-btn');
+          if (splitBtn) {
+            formDraft.splitType = splitBtn.getAttribute('data-split');
+            syncFormButtonStates();
+            return;
+          }
+          const datePill = e.target.closest('.form-date-pill');
+          if (datePill) {
+            document.getElementById('form-date').value = datePill.getAttribute('data-form-date');
+            syncFormButtonStates();
+            return;
+          }
+          const addAmtBtn = e.target.closest('.quick-amt-btn');
+          if (addAmtBtn) {
+            const addVal = parseFloat(addAmtBtn.getAttribute('data-add-amount')) || 0;
+            const input = document.getElementById('form-amount');
+            const cur = parseFloat(input.value) || 0;
+            input.value = cur + addVal;
+            updateAmountPreview();
+            return;
+          }
+          if (e.target.closest('#btn-clear-amount')) {
+            document.getElementById('form-amount').value = '';
+            updateAmountPreview();
+            return;
+          }
+          const noteChip = e.target.closest('.quick-note-btn');
+          if (noteChip) {
+            const noteInput = document.getElementById('form-note');
+            noteInput.value = noteChip.getAttribute('data-quick-note');
+            return;
+          }
+        });
+
+        document.getElementById('expense-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const amountVal = parseFloat(document.getElementById('form-amount').value);
+          if (!amountVal || amountVal <= 0 || isNaN(amountVal)) {
+            showToast('請輸入大於 0 的有效金額');
+            return;
+          }
+
+          const editId = document.getElementById('form-id').value;
+          const dateVal = document.getElementById('form-date').value;
+          const noteVal = document.getElementById('form-note').value.trim();
+
+          if (editId) {
+            state.expenses = state.expenses.map(function (item) {
+              if (item.id !== editId) return item;
+              return Object.assign({}, item, {
+                date: dateVal,
+                category: formDraft.category,
+                payer: formDraft.payer,
+                splitType: formDraft.splitType,
+                currency: formDraft.currency,
+                amount: amountVal,
+                note: noteVal,
+                isSample: false
+              });
+            });
+            showToast('已更新消費票根');
+          } else {
+            state.expenses.push({
+              id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              date: dateVal,
+              category: formDraft.category,
+              payer: formDraft.payer,
+              splitType: formDraft.splitType,
+              currency: formDraft.currency,
+              amount: amountVal,
+              note: noteVal,
+              isSample: false,
+              createdAt: Date.now()
+            });
+            showToast('已蓋章新增一筆消費');
+          }
+
+          saveState();
+          closeExpenseModal();
+          renderApp();
+        });
+
+        document.getElementById('btn-close-rate-modal').addEventListener('click', closeRateModal);
+        document.getElementById('rate-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'rate-modal') closeRateModal();
+        });
+        document.querySelectorAll('.preset-rate-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('rate-input').value = btn.getAttribute('data-preset-rate');
+          });
+        });
+        document.getElementById('rate-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = parseFloat(document.getElementById('rate-input').value);
+          if (!val || val <= 0 || isNaN(val)) {
+            showToast('請輸入有效的匯率數值');
+            return;
+          }
+          state.rate = val;
+          saveState();
+          closeRateModal();
+          renderApp();
+          showToast('已更新匯率為 1 JPY = ' + val + ' TWD');
+        });
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('confirm-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'confirm-modal') closeConfirm();
+        });
+        document.getElementById('btn-confirm-ok').addEventListener('click', function () {
+          const cb = confirmCallback;
+          closeConfirm();
+          if (typeof cb === 'function') cb();
+        });
+
+        document.getElementById('json-file-input').addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            handleImportJSON(e.target.files[0]);
+          }
+        });
+      }
+
+      // ==========================================
+      // 8. Initialize
+      // ==========================================
+      populateStaticFormOptions();
+      loadState();
+      bindEvents();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
