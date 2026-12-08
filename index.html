@@ -491,7 +491,7 @@
       // ==========================================
       // 1. Constants & Configuration
       // ==========================================
-      const STORAGE_KEY = 'jp_trip_ledger_juan_hua_2026_v1';
+      const STORAGE_KEY = 'jp_trip_ledger_juan_hua_2026_v2';
       const DEFAULT_RATE = 0.215;
 
       const TABS = [
@@ -523,53 +523,140 @@
       ];
 
       const SAMPLE_EXPENSES = [
+        // 住宿費用（行前預付，4 筆共 NT$ 33,566）
         {
-          id: 'sample_1',
+          id: 'pre_hotel_1',
+          date: 'pre',
+          category: 'hotel',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 1693,
+          note: '新大阪微笑酒店（1晚・易遊網刷台新）',
+          isSample: false,
+          createdAt: 1765152001000
+        },
+        {
+          id: 'pre_hotel_2',
+          date: 'pre',
+          category: 'hotel',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 9688,
+          note: 'Hotel AMANEK 飛驒高山（2晚・易遊網刷台新）',
+          isSample: false,
+          createdAt: 1765152002000
+        },
+        {
+          id: 'pre_hotel_3',
+          date: 'pre',
+          category: 'hotel',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 10957,
+          note: '住一名古屋榮店（3晚・易遊網刷台新）',
+          isSample: false,
+          createdAt: 1765152003000
+        },
+        {
+          id: 'pre_hotel_4',
+          date: 'pre',
+          category: 'hotel',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 11228,
+          note: '住一黑門4號店（4晚・易遊網刷台新）',
+          isSample: false,
+          createdAt: 1765152004000
+        },
+        // 已購交通票券（6 筆共 NT$ 9,362）
+        {
+          id: 'pre_tr_1',
           date: '2026-12-25',
+          category: 'transport',
+          payer: '花',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 783,
+          note: 'HARUKA（關西機場➔新大阪 20:46・Klook刷大戶）',
+          isSample: false,
+          createdAt: 1766620801000
+        },
+        {
+          id: 'pre_tr_2',
+          date: '2026-12-26',
+          category: 'transport',
+          payer: '花',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 2802,
+          note: '新幹線 Nozomi（新大阪➔名古屋 08:51・Smart EX刷大戶）',
+          isSample: false,
+          createdAt: 1766707201000
+        },
+        {
+          id: 'pre_tr_3',
+          date: '2026-12-26',
           category: 'transport',
           payer: '娟',
           splitType: 'split',
-          currency: 'JPY',
-          amount: 10000,
-          note: "成田特快 N'EX 來回票（2人）",
-          isSample: true,
-          createdAt: 1766620800000
+          currency: 'TWD',
+          amount: 1385,
+          note: '高速巴士（名古屋➔高山 10:30・名鐵官網刷台新）',
+          isSample: false,
+          createdAt: 1766707202000
         },
         {
-          id: 'sample_2',
-          date: '2026-12-25',
-          category: 'food',
+          id: 'pre_tr_4',
+          date: '2026-12-28',
+          category: 'transport',
+          payer: '娟',
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 1368,
+          note: '高速巴士（高山➔名古屋 15:00・名鐵官網刷台新）',
+          isSample: false,
+          createdAt: 1766880001000
+        },
+        {
+          id: 'pre_tr_5',
+          date: '2026-12-31',
+          category: 'transport',
           payer: '花',
           splitType: 'split',
-          currency: 'JPY',
-          amount: 3200,
-          note: '一蘭拉麵 新宿店',
-          isSample: true,
-          createdAt: 1766642400000
+          currency: 'TWD',
+          amount: 2440,
+          note: '新幹線 Nozomi（名古屋➔京都 09:35・Smart EX刷大戶）',
+          isSample: false,
+          createdAt: 1767139201000
         },
         {
-          id: 'sample_3',
-          date: '2026-12-26',
-          category: 'shopping',
+          id: 'pre_tr_6',
+          date: '2027-01-04',
+          category: 'transport',
           payer: '花',
-          splitType: 'hua',
-          currency: 'JPY',
-          amount: 6800,
-          note: '松本清藥妝（花個人戰利品）',
-          isSample: true,
-          createdAt: 1766718000000
+          splitType: 'split',
+          currency: 'TWD',
+          amount: 584,
+          note: '南海電鐵（難波➔關西機場・Klook刷台新）',
+          isSample: false,
+          createdAt: 1767484801000
         },
+        // 1/1 一日遊行程（NT$ 1,464）
         {
-          id: 'sample_4',
-          date: '2026-12-26',
+          id: 'pre_tour_1',
+          date: '2027-01-01',
           category: 'ticket',
           payer: '娟',
           splitType: 'split',
           currency: 'TWD',
-          amount: 1360,
-          note: '晴空塔門票（線上台幣刷卡）',
-          isSample: true,
-          createdAt: 1766732400000
+          amount: 1464,
+          note: '天橋立＋伊根舟屋＋丹後海上列車（KKday刷台新）',
+          isSample: false,
+          createdAt: 1767225601000
         }
       ];
 
