@@ -405,6 +405,16 @@
             <!-- Populated by JS -->
           </div>
         </div>
+
+        <!-- 6. Settled Toggle (Display on UI, Exclude from Calculation) -->
+        <button
+          id="btn-toggle-settled"
+          type="button"
+          class="w-full py-2.5 px-3 rounded-xl border-2 text-xs font-bold transition flex items-center justify-between"
+        >
+          <span>已結清（僅顯示紀錄，不計入總花費與拆帳）</span>
+          <span id="settled-toggle-badge" class="px-2 py-0.5 rounded-md text-[11px]">未結清</span>
+        </button>
       </div>
 
       <!-- Pinned Bottom Submit Footer (always reachable on iPhone) -->
@@ -463,6 +473,27 @@
     </div>
   </div>
 
+  <!-- Category Detail Modal (Tap any category in Overview to inspect items) -->
+  <div id="category-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-night text-snow rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88dvh] flex flex-col animate-slide-up overflow-hidden border border-gold/30">
+      <div class="px-4 py-3.5 bg-night2/90 border-b border-gold/25 flex items-center justify-between shrink-0">
+        <div>
+          <div id="category-modal-eyebrow" class="font-mono text-[10px] tracking-[0.16em] text-gold uppercase">CATEGORY DETAILS</div>
+          <h2 id="category-modal-title" class="text-base font-black text-snow mt-0.5">分類消費明細</h2>
+        </div>
+        <button id="btn-close-category-modal" type="button" class="w-9 h-9 rounded-full bg-night/80 hover:bg-night border border-snow/20 flex items-center justify-center text-snow/80 transition font-mono text-sm" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div id="category-modal-summary" class="px-4 py-2.5 bg-night/90 border-b border-snow/10 flex items-center justify-between text-xs shrink-0">
+        <!-- Populated by JS -->
+      </div>
+      <div id="category-modal-list" class="overflow-y-auto p-4 space-y-3 flex-1 safe-bottom">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- Confirmation Modal (In-page replacement for confirm()) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
     <div class="w-full max-w-xs bg-ticket text-ink rounded-3xl shadow-2xl border border-ticket2 overflow-hidden animate-slide-up">
@@ -491,7 +522,7 @@
       // ==========================================
       // 1. Constants & Configuration
       // ==========================================
-      const STORAGE_KEY = 'jp_trip_ledger_juan_hua_2026_v2';
+      const STORAGE_KEY = 'jp_trip_ledger_juan_hua_2026_v4';
       const DEFAULT_RATE = 0.215;
 
       const TABS = [
@@ -523,7 +554,7 @@
       ];
 
       const SAMPLE_EXPENSES = [
-        // 住宿費用（行前預付，4 筆共 NT$ 33,566）
+        // 行前預付：住宿費用（4 筆共 NT$ 33,566，已結清不計入總費與拆帳）
         {
           id: 'pre_hotel_1',
           date: 'pre',
@@ -532,7 +563,8 @@
           splitType: 'split',
           currency: 'TWD',
           amount: 1693,
-          note: '新大阪微笑酒店（1晚・易遊網刷台新）',
+          note: '新大阪微笑酒店（1晚）',
+          settled: true,
           isSample: false,
           createdAt: 1765152001000
         },
@@ -544,7 +576,8 @@
           splitType: 'split',
           currency: 'TWD',
           amount: 9688,
-          note: 'Hotel AMANEK 飛驒高山（2晚・易遊網刷台新）',
+          note: 'Hotel AMANEK 飛驒高山（2晚）',
+          settled: true,
           isSample: false,
           createdAt: 1765152002000
         },
@@ -556,7 +589,8 @@
           splitType: 'split',
           currency: 'TWD',
           amount: 10957,
-          note: '住一名古屋榮店（3晚・易遊網刷台新）',
+          note: '住一名古屋榮店（3晚）',
+          settled: true,
           isSample: false,
           createdAt: 1765152003000
         },
@@ -568,93 +602,101 @@
           splitType: 'split',
           currency: 'TWD',
           amount: 11228,
-          note: '住一黑門4號店（4晚・易遊網刷台新）',
+          note: '住一黑門4號店（4晚）',
+          settled: true,
           isSample: false,
           createdAt: 1765152004000
         },
-        // 已購交通票券（6 筆共 NT$ 9,362）
+        // 行前預付：已購交通票券（6 筆共 NT$ 9,362）
         {
           id: 'pre_tr_1',
-          date: '2026-12-25',
+          date: 'pre',
           category: 'transport',
           payer: '花',
           splitType: 'split',
           currency: 'TWD',
           amount: 783,
-          note: 'HARUKA（關西機場➔新大阪 20:46・Klook刷大戶）',
+          note: '12/25 HARUKA（關西機場➔新大阪）',
+          settled: false,
           isSample: false,
           createdAt: 1766620801000
         },
         {
           id: 'pre_tr_2',
-          date: '2026-12-26',
+          date: 'pre',
           category: 'transport',
           payer: '花',
           splitType: 'split',
           currency: 'TWD',
           amount: 2802,
-          note: '新幹線 Nozomi（新大阪➔名古屋 08:51・Smart EX刷大戶）',
+          note: '12/26 新幹線 Nozomi（新大阪➔名古屋）',
+          settled: false,
           isSample: false,
           createdAt: 1766707201000
         },
         {
           id: 'pre_tr_3',
-          date: '2026-12-26',
+          date: 'pre',
           category: 'transport',
           payer: '娟',
           splitType: 'split',
           currency: 'TWD',
           amount: 1385,
-          note: '高速巴士（名古屋➔高山 10:30・名鐵官網刷台新）',
+          note: '12/26 高速巴士（名古屋➔高山）',
+          settled: false,
           isSample: false,
           createdAt: 1766707202000
         },
         {
           id: 'pre_tr_4',
-          date: '2026-12-28',
+          date: 'pre',
           category: 'transport',
           payer: '娟',
           splitType: 'split',
           currency: 'TWD',
           amount: 1368,
-          note: '高速巴士（高山➔名古屋 15:00・名鐵官網刷台新）',
+          note: '12/28 高速巴士（高山➔名古屋）',
+          settled: false,
           isSample: false,
           createdAt: 1766880001000
         },
         {
           id: 'pre_tr_5',
-          date: '2026-12-31',
+          date: 'pre',
           category: 'transport',
           payer: '花',
           splitType: 'split',
           currency: 'TWD',
           amount: 2440,
-          note: '新幹線 Nozomi（名古屋➔京都 09:35・Smart EX刷大戶）',
+          note: '12/31 新幹線 Nozomi（名古屋➔京都）',
+          settled: false,
           isSample: false,
           createdAt: 1767139201000
         },
         {
           id: 'pre_tr_6',
-          date: '2027-01-04',
+          date: 'pre',
           category: 'transport',
           payer: '花',
           splitType: 'split',
           currency: 'TWD',
           amount: 584,
-          note: '南海電鐵（難波➔關西機場・Klook刷台新）',
+          note: '1/4 南海電鐵（難波➔關西機場）',
+          settled: false,
           isSample: false,
           createdAt: 1767484801000
         },
-        // 1/1 一日遊行程（NT$ 1,464）
+        // 行前預付：1/1 一日遊行程（NT$ 1,464）
         {
           id: 'pre_tour_1',
-          date: '2027-01-01',
+          date: 'pre',
           category: 'ticket',
           payer: '娟',
           splitType: 'split',
           currency: 'TWD',
           amount: 1464,
-          note: '天橋立＋伊根舟屋＋丹後海上列車（KKday刷台新）',
+          note: '1/1 天橋立＋伊根舟屋＋丹後海上列車',
+          settled: false,
           isSample: false,
           createdAt: 1767225601000
         }
@@ -673,8 +715,11 @@
         currency: 'JPY',
         category: 'food',
         payer: '娟',
-        splitType: 'split'
+        splitType: 'split',
+        settled: false
       };
+
+      let openDetailFilter = null; // { type: 'category'|'payer', value: string }
 
       let confirmCallback = null;
       let toastTimer = null;
@@ -770,6 +815,10 @@
         let rawTWD = 0;
         let totalTWD = 0;
         let totalJPY = 0;
+        let activeCount = 0;
+
+        let settledCount = 0;
+        let settledTWD = 0;
 
         let juanPaidTWD = 0;
         let huaPaidTWD = 0;
@@ -777,15 +826,33 @@
         let huaShareTWD = 0;
 
         const byCategory = {};
-        CATEGORIES.forEach(function (c) { byCategory[c.id] = 0; });
+        const settledByCategory = {};
+        const countByCategory = {};
+        CATEGORIES.forEach(function (c) {
+          byCategory[c.id] = 0;
+          settledByCategory[c.id] = 0;
+          countByCategory[c.id] = 0;
+        });
 
         list.forEach(function (item) {
           const amt = Number(item.amount) || 0;
+          const twd = toTWD(amt, item.currency);
+          const jpy = toJPY(amt, item.currency);
+          const catKey = byCategory[item.category] !== undefined ? item.category : 'other';
+
+          countByCategory[catKey] += 1;
+
+          if (item.settled) {
+            settledCount += 1;
+            settledTWD += twd;
+            settledByCategory[catKey] += twd;
+            return;
+          }
+
+          activeCount += 1;
           if (item.currency === 'JPY') rawJPY += amt;
           else rawTWD += amt;
 
-          const twd = toTWD(amt, item.currency);
-          const jpy = toJPY(amt, item.currency);
           totalTWD += twd;
           totalJPY += jpy;
 
@@ -801,11 +868,7 @@
             huaShareTWD += twd / 2;
           }
 
-          if (byCategory[item.category] !== undefined) {
-            byCategory[item.category] += twd;
-          } else {
-            byCategory.other += twd;
-          }
+          byCategory[catKey] += twd;
         });
 
         const netJuanTWD = juanPaidTWD - juanShareTWD;
@@ -815,12 +878,17 @@
           rawTWD: rawTWD,
           totalTWD: totalTWD,
           totalJPY: totalJPY,
+          activeCount: activeCount,
+          settledCount: settledCount,
+          settledTWD: settledTWD,
           juanPaidTWD: juanPaidTWD,
           huaPaidTWD: huaPaidTWD,
           juanShareTWD: juanShareTWD,
           huaShareTWD: huaShareTWD,
           netJuanTWD: netJuanTWD,
-          byCategory: byCategory
+          byCategory: byCategory,
+          settledByCategory: settledByCategory,
+          countByCategory: countByCategory
         };
       }
 
@@ -885,7 +953,7 @@
         }).join('');
       }
 
-      function renderExpenseItemHtml(item, idx) {
+      function renderExpenseItemHtml(item, idx, showDateBadge) {
         const cat = getCategory(item.category);
         const origStr = fmtOriginal(item.amount, item.currency);
         const altStr = item.currency === 'JPY'
@@ -904,7 +972,17 @@
         const sampleBadge = item.isSample
           ? '<span class="text-[10px] px-1.5 py-0.5 rounded border border-vermilion/60 text-vermilion font-bold">範例</span>'
           : '';
+        const dateBadge = showDateBadge
+          ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-ink/10 text-ink/75 font-bold">' + getTabInfo(item.date).label + '</span>'
+          : '';
+        const settledBadge = item.settled
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-railGreen text-snow font-bold">✓ 已結清</span>'
+          : '';
         const tiltClass = (idx % 2 === 0) ? 'ticket-tilt-l' : 'ticket-tilt-r';
+        const amountClass = item.settled ? 'num text-base font-bold text-ink/55 line-through leading-tight' : 'num text-base font-bold text-ink leading-tight';
+        const subAmountHtml = item.settled
+          ? '<div class="text-[10px] font-bold text-railGreen mt-0.5">不計入拆帳</div>'
+          : '<div class="num text-[11px] font-medium text-vermilion mt-0.5">' + altStr + '</div>';
 
         return (
           '<article class="ticket-card ' + tiltClass + '">' +
@@ -917,12 +995,14 @@
                       '<h3 class="text-sm font-black text-ink leading-snug break-words">' + titleText + '</h3>' +
                       '<div class="flex items-center flex-wrap gap-1.5 mt-1">' +
                         '<span class="text-[11px] font-medium text-ink/60">' + cat.name + '</span>' +
+                        dateBadge +
+                        settledBadge +
                         sampleBadge +
                       '</div>' +
                     '</div>' +
                     '<div class="text-right shrink-0">' +
-                      '<div class="num text-base font-bold text-ink leading-tight">' + origStr + '</div>' +
-                      '<div class="num text-[11px] font-medium text-vermilion mt-0.5">' + altStr + '</div>' +
+                      '<div class="' + amountClass + '">' + origStr + '</div>' +
+                      subAmountHtml +
                     '</div>' +
                   '</div>' +
                 '</div>' +
@@ -987,34 +1067,50 @@
             '</div>';
         }
 
-        // Category Progress Bars (on beige ticket — ink & high-contrast rail colors, zero gold text!)
+        // Clickable Category Progress Bars (tap to open category detail modal)
         const sortedCats = CATEGORIES.map(function (c) {
           const twd = totals.byCategory[c.id] || 0;
+          const settledTwd = totals.settledByCategory[c.id] || 0;
+          const cnt = totals.countByCategory[c.id] || 0;
           const pct = totals.totalTWD > 0 ? (twd / totals.totalTWD) * 100 : 0;
-          return Object.assign({}, c, { twd: twd, jpy: toJPY(twd, 'TWD'), pct: pct });
-        }).sort(function (a, b) { return b.twd - a.twd; });
+          return Object.assign({}, c, { twd: twd, settledTwd: settledTwd, count: cnt, jpy: toJPY(twd, 'TWD'), pct: pct });
+        }).sort(function (a, b) {
+          if (b.twd !== a.twd) return b.twd - a.twd;
+          return b.settledTwd - a.settledTwd;
+        });
 
-        const catBarsHtml = totals.totalTWD <= 0
+        const catBarsHtml = state.expenses.length === 0
           ? '<p class="text-xs text-ink/50 text-center py-4">尚無消費紀錄</p>'
           : sortedCats.map(function (c) {
               const pctText = c.pct.toFixed(1) + '%';
               const barWidth = c.twd > 0 ? Math.max(c.pct, 2) : 0;
+              const settledHint = c.settledTwd > 0
+                ? '<div class="text-[10px] font-bold text-railGreen mt-0.5 text-left">✓ 另含已結清 ' + fmtTWD(c.settledTwd) + '（點此查看明細）</div>'
+                : '';
+              const countTag = c.count > 0
+                ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-ticket2 text-ink/70 font-bold">' + c.count + '筆</span>'
+                : '';
               return (
-                '<div class="space-y-1">' +
-                  '<div class="flex items-center justify-between text-xs">' +
-                    '<div class="flex items-center gap-1.5 font-bold text-ink">' +
+                '<button type="button" data-open-category="' + c.id + '" class="w-full text-left p-2 -mx-2 rounded-xl hover:bg-ticket2/70 active:scale-[0.99] transition space-y-1.5">' +
+                  '<div class="flex items-center justify-between text-xs gap-2">' +
+                    '<div class="flex items-center gap-1.5 font-bold text-ink min-w-0">' +
                       '<span>' + c.emoji + '</span>' +
                       '<span>' + c.name + '</span>' +
+                      countTag +
                     '</div>' +
-                    '<div class="num text-right">' +
-                      '<span class="font-bold text-ink">' + fmtTWD(c.twd) + '</span>' +
-                      '<span class="text-[11px] text-ink/55 ml-1.5">(' + pctText + ')</span>' +
+                    '<div class="flex items-center gap-1.5 shrink-0">' +
+                      '<div class="num text-right">' +
+                        '<span class="font-bold text-ink">' + fmtTWD(c.twd) + '</span>' +
+                        '<span class="text-[11px] text-ink/55 ml-1">(' + pctText + ')</span>' +
+                      '</div>' +
+                      '<span class="text-ink/40 font-mono text-sm leading-none">›</span>' +
                     '</div>' +
                   '</div>' +
                   '<div class="w-full h-2 rounded-full bg-ticket2 overflow-hidden">' +
                     '<div class="h-full rounded-full transition-all duration-300" style="width:' + barWidth + '%; background-color:' + c.color + ';"></div>' +
                   '</div>' +
-                '</div>'
+                  settledHint +
+                '</button>'
               );
             }).join('');
 
@@ -1062,7 +1158,7 @@
                 '乘車券　WINTER EXPRESS' +
               '</div>' +
               '<div class="font-mono text-[10px] text-ink/55 mt-0.5">' +
-                'No. 2026-1225 ・ 有效 11 日間 ・ 共 ' + state.expenses.length + ' 筆' +
+                'No. 2026-1225 ・ 有效 11 日間 ・ 計入 ' + totals.activeCount + ' 筆' + (totals.settledCount > 0 ? ('（另有 ' + totals.settledCount + ' 筆已結清）') : '') +
               '</div>' +
 
               '<div class="mt-3 pr-16">' +
@@ -1098,11 +1194,11 @@
             '</div>' +
 
             '<div class="grid grid-cols-2 gap-2.5">' +
-              // 娟 Stub
-              '<div class="rounded-xl p-3 bg-ticket2/70 border border-ink/15">' +
-                '<div class="flex items-center gap-1.5 mb-2">' +
-                  '<span class="w-5 h-5 rounded-full bg-railBlue text-snow text-[11px] font-bold flex items-center justify-center">娟</span>' +
-                  '<span class="text-xs font-black text-ink">娟 的帳務</span>' +
+              // 娟 Stub (Clickable to inspect 娟 paid items)
+              '<button type="button" data-open-payer="娟" class="text-left rounded-xl p-3 bg-ticket2/70 hover:bg-ticket2 active:scale-[0.98] transition border border-ink/15">' +
+                '<div class="flex items-center justify-between mb-2.5">' +
+                  '<span class="w-6 h-6 rounded-full bg-railBlue text-snow text-xs font-bold flex items-center justify-center">娟</span>' +
+                  '<span class="text-[11px] font-bold text-railBlue">明細 ›</span>' +
                 '</div>' +
                 '<div class="space-y-1.5 text-xs">' +
                   '<div class="flex justify-between items-baseline">' +
@@ -1114,12 +1210,12 @@
                     '<span class="num font-bold text-railBlue">' + fmtTWD(totals.juanShareTWD) + '</span>' +
                   '</div>' +
                 '</div>' +
-              '</div>' +
-              // 花 Stub
-              '<div class="rounded-xl p-3 bg-ticket2/70 border border-ink/15">' +
-                '<div class="flex items-center gap-1.5 mb-2">' +
-                  '<span class="w-5 h-5 rounded-full bg-vermilion text-snow text-[11px] font-bold flex items-center justify-center">花</span>' +
-                  '<span class="text-xs font-black text-ink">花 的帳務</span>' +
+              '</button>' +
+              // 花 Stub (Clickable to inspect 花 paid items)
+              '<button type="button" data-open-payer="花" class="text-left rounded-xl p-3 bg-ticket2/70 hover:bg-ticket2 active:scale-[0.98] transition border border-ink/15">' +
+                '<div class="flex items-center justify-between mb-2.5">' +
+                  '<span class="w-6 h-6 rounded-full bg-vermilion text-snow text-xs font-bold flex items-center justify-center">花</span>' +
+                  '<span class="text-[11px] font-bold text-vermilion">明細 ›</span>' +
                 '</div>' +
                 '<div class="space-y-1.5 text-xs">' +
                   '<div class="flex justify-between items-baseline">' +
@@ -1131,7 +1227,7 @@
                     '<span class="num font-bold text-vermilion">' + fmtTWD(totals.huaShareTWD) + '</span>' +
                   '</div>' +
                 '</div>' +
-              '</div>' +
+              '</button>' +
             '</div>' +
             settlementHtml +
           '</section>' +
@@ -1157,7 +1253,7 @@
                 '<div class="font-mono text-[10px] tracking-[0.16em] text-vermilion font-bold uppercase">CATEGORY BREAKDOWN</div>' +
                 '<h2 class="text-sm font-black text-ink">分類支出統計</h2>' +
               '</div>' +
-              '<span class="text-[11px] text-ink/55">折合台幣</span>' +
+              '<span class="text-[11px] text-vermilion font-bold">點分類看明細 ›</span>' +
             '</div>' +
             '<div class="space-y-3">' + catBarsHtml + '</div>' +
           '</section>' +
@@ -1191,26 +1287,65 @@
         const isNYE = dayId === '2026-12-31';
         const dayExpenses = state.expenses
           .filter(function (e) { return e.date === dayId; })
-          .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
 
         const totals = computeTotals(dayExpenses);
+        let listHtml = '';
 
-        const listHtml = dayExpenses.length === 0
-          ? (
-              '<div class="rounded-2xl p-8 bg-night2/60 border-2 border-dashed border-gold/30 text-center space-y-2.5">' +
-                '<div class="text-3xl" aria-hidden="true">🎫</div>' +
-                '<div class="text-sm font-bold text-snow">這一天還沒有消費票根</div>' +
-                '<p class="text-xs text-snow/60">點選下方按鈕或右下角「＋ 記一筆」蓋上第一筆紀錄</p>' +
-                '<button type="button" id="btn-empty-add" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold hover:bg-gold/90 text-ink text-xs font-black transition">' +
-                  '<span>＋</span><span>新增 ' + tabInfo.label + ' 消費</span>' +
-                '</button>' +
+        if (dayExpenses.length === 0) {
+          listHtml =
+            '<div class="rounded-2xl p-8 bg-night2/60 border-2 border-dashed border-gold/30 text-center space-y-2.5">' +
+              '<div class="text-3xl" aria-hidden="true">🎫</div>' +
+              '<div class="text-sm font-bold text-snow">這一天還沒有消費票根</div>' +
+              '<p class="text-xs text-snow/60">點選下方按鈕或右下角「＋ 記一筆」蓋上第一筆紀錄</p>' +
+              '<button type="button" id="btn-empty-add" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold hover:bg-gold/90 text-ink text-xs font-black transition">' +
+                '<span>＋</span><span>新增 ' + tabInfo.label + ' 消費</span>' +
+              '</button>' +
+            '</div>';
+        } else if (dayId === 'pre') {
+          // Separate Pre-Trip into 住宿, 交通票券, and 門票／其他
+          const hotels = dayExpenses.filter(function (e) { return e.category === 'hotel'; });
+          const transports = dayExpenses.filter(function (e) { return e.category === 'transport'; });
+          const others = dayExpenses.filter(function (e) { return e.category !== 'hotel' && e.category !== 'transport'; });
+
+          function renderPreGroup(title, code, items, badgeText) {
+            if (items.length === 0) return '';
+            const sumAllTWD = items.reduce(function (acc, it) { return acc + toTWD(it.amount, it.currency); }, 0);
+            return (
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-center justify-between px-1 pt-1">' +
+                  '<div>' +
+                    '<div class="font-mono text-[10px] tracking-[0.16em] text-gold uppercase">' + code + '</div>' +
+                    '<h3 class="text-sm font-black text-snow">' + title + '</h3>' +
+                  '</div>' +
+                  '<div class="text-right">' +
+                    '<span class="num text-xs font-bold text-gold">' + fmtTWD(sumAllTWD) + '</span>' +
+                    (badgeText ? '<div class="text-[10px] text-snow/65">' + badgeText + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="space-y-3">' +
+                  items.map(function (item, idx) { return renderExpenseItemHtml(item, idx, false); }).join('') +
+                '</div>' +
               '</div>'
-            )
-          : '<div class="space-y-3">' + dayExpenses.map(function (item, idx) {
-              return renderExpenseItemHtml(item, idx);
-            }).join('') + '</div>';
+            );
+          }
+
+          listHtml =
+            '<div class="space-y-6">' +
+              renderPreGroup('🏨 住宿預付（' + hotels.length + ' 筆）', 'ACCOMMODATION', hotels, '已結清・不計入總費') +
+              renderPreGroup('🚃 交通票券（' + transports.length + ' 筆）', 'TRANSPORTATION', transports, '計入拆帳') +
+              renderPreGroup('🎫 門票行程／其他（' + others.length + ' 筆）', 'TOURS & OTHER', others, '計入拆帳') +
+            '</div>';
+        } else {
+          listHtml = '<div class="space-y-3">' + dayExpenses.map(function (item, idx) {
+            return renderExpenseItemHtml(item, idx, false);
+          }).join('') + '</div>';
+        }
 
         const nyeBorder = isNYE ? ' ring-2 ring-gold' : '';
+        const settledLine = totals.settledCount > 0
+          ? '<div class="text-[11px] font-bold text-railGreen mt-0.5">另含 ' + totals.settledCount + ' 筆已結清（' + fmtTWD(totals.settledTWD) + '）不計入</div>'
+          : '';
 
         return (
           // Day Summary Ticket Card
@@ -1220,7 +1355,8 @@
               '<div>' +
                 '<div class="font-mono text-[11px] tracking-[0.16em] text-vermilion font-bold uppercase">' + tabInfo.code + '</div>' +
                 '<div class="text-sm font-black text-ink mt-0.5">' + tabInfo.fullLabel + '</div>' +
-                '<div class="text-[11px] text-ink/60 mt-0.5">當日共 ' + dayExpenses.length + ' 筆消費</div>' +
+                '<div class="text-[11px] text-ink/60 mt-0.5">計入計算共 ' + totals.activeCount + ' 筆</div>' +
+                settledLine +
               '</div>' +
               '<div class="text-right shrink-0">' +
                 '<div class="disp-num text-2xl font-bold text-ink">' + fmtTWD(totals.totalTWD) + '</div>' +
@@ -1228,7 +1364,7 @@
               '</div>' +
             '</div>' +
             '<div class="bg-ticket2/80 px-4 py-2.5 ticket-dash flex items-center justify-between text-xs text-ink/75">' +
-              '<span class="font-bold">原幣明細</span>' +
+              '<span class="font-bold">計入原幣明細</span>' +
               '<div class="num flex items-center gap-2 font-bold text-ink">' +
                 '<span>日幣 ' + fmtJPY(totals.rawJPY) + '</span>' +
                 '<span class="text-ink/30">|</span>' +
@@ -1244,6 +1380,77 @@
         );
       }
 
+      function renderCategoryModal() {
+        if (!openDetailFilter) return;
+        let items = [];
+        const eyebrowEl = document.getElementById('category-modal-eyebrow');
+        const titleEl = document.getElementById('category-modal-title');
+        const summaryEl = document.getElementById('category-modal-summary');
+
+        if (openDetailFilter.type === 'payer') {
+          const payer = openDetailFilter.value;
+          items = state.expenses
+            .filter(function (e) { return e.payer === payer; })
+            .sort(function (a, b) {
+              if (Boolean(a.settled) !== Boolean(b.settled)) return a.settled ? 1 : -1;
+              return (a.createdAt || 0) - (b.createdAt || 0);
+            });
+          const totals = computeTotals(items);
+          eyebrowEl.textContent = 'PAYER DETAILS';
+          titleEl.textContent = payer + ' 實際先付明細（共 ' + items.length + ' 筆）';
+          summaryEl.innerHTML =
+            '<span class="text-snow/75">計入先付：<strong class="num text-gold">' + fmtTWD(totals.totalTWD) + '</strong></span>' +
+            (totals.settledCount > 0
+              ? '<span class="text-[11px] text-railGreen font-bold">另有已結清 ' + totals.settledCount + ' 筆（' + fmtTWD(totals.settledTWD) + '）</span>'
+              : '<span class="num text-snow/60">≈ ' + fmtJPY(totals.totalJPY) + '</span>');
+        } else {
+          const cat = getCategory(openDetailFilter.value);
+          items = state.expenses
+            .filter(function (e) { return e.category === openDetailFilter.value; })
+            .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+          const totals = computeTotals(items);
+          eyebrowEl.textContent = 'CATEGORY DETAILS';
+          titleEl.textContent = cat.emoji + ' ' + cat.name + '（共 ' + items.length + ' 筆）';
+          summaryEl.innerHTML =
+            '<span class="text-snow/75">計入總計：<strong class="num text-gold">' + fmtTWD(totals.totalTWD) + '</strong></span>' +
+            (totals.settledCount > 0
+              ? '<span class="text-[11px] text-railGreen font-bold">已結清 ' + totals.settledCount + ' 筆（' + fmtTWD(totals.settledTWD) + '）</span>'
+              : '<span class="num text-snow/60">≈ ' + fmtJPY(totals.totalJPY) + '</span>');
+        }
+
+        const listEl = document.getElementById('category-modal-list');
+        if (items.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-snow/60 text-center py-8">目前尚無消費紀錄</p>';
+        } else {
+          listEl.innerHTML = items.map(function (item, idx) {
+            return renderExpenseItemHtml(item, idx, true);
+          }).join('');
+        }
+      }
+
+      function openCategoryModal(catId) {
+        openDetailFilter = { type: 'category', value: catId };
+        renderCategoryModal();
+        const modal = document.getElementById('category-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function openPayerModal(payer) {
+        openDetailFilter = { type: 'payer', value: payer };
+        renderCategoryModal();
+        const modal = document.getElementById('category-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeCategoryModal() {
+        openDetailFilter = null;
+        const modal = document.getElementById('category-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
       function renderApp() {
         renderHeader();
         renderTabs();
@@ -1252,6 +1459,9 @@
           main.innerHTML = renderOverview();
         } else {
           main.innerHTML = renderDayView(state.activeTab);
+        }
+        if (openDetailFilter) {
+          renderCategoryModal();
         }
       }
 
@@ -1316,6 +1526,20 @@
             (active ? 'bg-night text-gold border-night' : 'bg-snow/75 border-ink/20 text-ink/75');
         });
 
+        const settledBtn = document.getElementById('btn-toggle-settled');
+        const settledBadge = document.getElementById('settled-toggle-badge');
+        if (settledBtn && settledBadge) {
+          if (formDraft.settled) {
+            settledBtn.className = 'w-full py-2.5 px-3 rounded-xl border-2 text-xs font-bold transition flex items-center justify-between bg-railGreen/15 border-railGreen text-ink';
+            settledBadge.className = 'px-2 py-0.5 rounded-md text-[11px] bg-railGreen text-snow font-bold';
+            settledBadge.textContent = '✓ 已結清';
+          } else {
+            settledBtn.className = 'w-full py-2.5 px-3 rounded-xl border-2 text-xs font-bold transition flex items-center justify-between bg-snow/65 border-ink/15 text-ink/65';
+            settledBadge.className = 'px-2 py-0.5 rounded-md text-[11px] bg-ticket2 text-ink/65 font-bold';
+            settledBadge.textContent = '未結清';
+          }
+        }
+
         updateAmountPreview();
       }
 
@@ -1349,6 +1573,7 @@
           formDraft.category = editItem.category || 'food';
           formDraft.payer = editItem.payer || '娟';
           formDraft.splitType = editItem.splitType || 'split';
+          formDraft.settled = Boolean(editItem.settled);
         } else {
           titleEl.textContent = '新增一筆消費';
           submitBtn.textContent = '儲存這筆消費';
@@ -1361,6 +1586,7 @@
           formDraft.category = 'food';
           formDraft.payer = '娟';
           formDraft.splitType = 'split';
+          formDraft.settled = false;
         }
 
         syncFormButtonStates();
@@ -1453,7 +1679,7 @@
           items.forEach(function (item) {
             const cat = getCategory(item.category);
             const label = item.note ? item.note : cat.name;
-            lines.push('  ' + cat.emoji + ' ' + label + '：' + fmtOriginal(item.amount, item.currency) + '（' + item.payer + '付／' + getSplitLabel(item.splitType) + '）');
+            lines.push('  ' + cat.emoji + ' ' + label + '：' + fmtOriginal(item.amount, item.currency) + '（' + item.payer + '付／' + getSplitLabel(item.splitType) + (item.settled ? '／已結清不計入' : '') + '）');
           });
         });
 
@@ -1569,6 +1795,7 @@
                 currency: item.currency === 'TWD' ? 'TWD' : 'JPY',
                 amount: Number(item.amount),
                 note: String(item.note || ''),
+                settled: Boolean(item.settled),
                 isSample: Boolean(item.isSample),
                 createdAt: item.createdAt || Date.now()
               };
@@ -1640,6 +1867,18 @@
                 showToast('已刪除該筆消費');
               }
             );
+            return;
+          }
+
+          const openPayerBtn = e.target.closest('[data-open-payer]');
+          if (openPayerBtn) {
+            openPayerModal(openPayerBtn.getAttribute('data-open-payer'));
+            return;
+          }
+
+          const openCatBtn = e.target.closest('[data-open-category]');
+          if (openCatBtn) {
+            openCategoryModal(openCatBtn.getAttribute('data-open-category'));
             return;
           }
 
@@ -1742,6 +1981,44 @@
             noteInput.value = noteChip.getAttribute('data-quick-note');
             return;
           }
+          if (e.target.closest('#btn-toggle-settled')) {
+            formDraft.settled = !formDraft.settled;
+            syncFormButtonStates();
+            return;
+          }
+        });
+
+        // Category Detail Modal controls & Edit/Delete delegation inside it
+        document.getElementById('btn-close-category-modal').addEventListener('click', closeCategoryModal);
+        document.getElementById('category-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'category-modal') closeCategoryModal();
+        });
+        document.getElementById('category-modal-list').addEventListener('click', function (e) {
+          const editBtn = e.target.closest('[data-action="edit"]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-id');
+            const target = state.expenses.find(function (item) { return item.id === id; });
+            if (target) openExpenseModal(target);
+            return;
+          }
+          const delBtn = e.target.closest('[data-action="delete"]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-id');
+            const target = state.expenses.find(function (item) { return item.id === id; });
+            if (!target) return;
+            const desc = target.note || getCategory(target.category).name;
+            openConfirm(
+              '刪除這筆消費？',
+              '確定要刪除「' + desc + '（' + fmtOriginal(target.amount, target.currency) + '）」嗎？',
+              function () {
+                state.expenses = state.expenses.filter(function (item) { return item.id !== id; });
+                saveState();
+                renderApp();
+                showToast('已刪除該筆消費');
+              }
+            );
+            return;
+          }
         });
 
         document.getElementById('expense-form').addEventListener('submit', function (e) {
@@ -1767,6 +2044,7 @@
                 currency: formDraft.currency,
                 amount: amountVal,
                 note: noteVal,
+                settled: Boolean(formDraft.settled),
                 isSample: false
               });
             });
@@ -1781,6 +2059,7 @@
               currency: formDraft.currency,
               amount: amountVal,
               note: noteVal,
+              settled: Boolean(formDraft.settled),
               isSample: false,
               createdAt: Date.now()
             });
