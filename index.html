@@ -244,19 +244,10 @@
           </div>
         </div>
 
-        <!-- Custom Exchange Rate Button -->
-        <button
-          id="btn-open-rate"
-          type="button"
-          class="shrink-0 flex items-center gap-1.5 bg-night2/90 hover:bg-night2 active:scale-95 transition px-3 py-1.5 rounded-full border border-gold/45 text-xs font-medium text-snow shadow-sm"
-          title="修改日幣匯率"
-        >
-          <span class="font-mono text-gold/90">¥1 =</span>
-          <span id="header-rate-value" class="num font-semibold text-gold">NT$0.215</span>
-          <svg class="w-3.5 h-3.5 text-snow/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
-        </button>
+        <!-- Pure TWD Trip Badge -->
+        <div class="shrink-0 px-3 py-1 rounded-full bg-night2/90 border border-gold/35 text-[11px] font-mono text-gold">
+          TWD 台幣記帳
+        </div>
       </div>
 
       <!-- Horizontal Scrollable Ticket Date Tabs -->
@@ -301,7 +292,7 @@
   </div>
 
   <!-- Add / Edit Expense Modal (iPhone-Optimized Vintage Ticket Sheet) -->
-  <div id="expense-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
+  <div id="expense-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
     <form id="expense-form" class="w-full max-w-lg bg-ticket text-ink rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92dvh] flex flex-col animate-slide-up overflow-hidden border border-ticket2">
       <div class="ticket-stripe shrink-0"></div>
       <input type="hidden" id="form-id" value="" />
@@ -320,18 +311,15 @@
 
       <!-- Scrollable Compact Form Body -->
       <div class="overflow-y-auto px-4 py-3 space-y-3 flex-1">
-        <!-- 1. Amount & Currency + Quick Amount Chips -->
+        <!-- 1. Pure TWD Amount + Quick Amount Chips -->
         <div class="bg-ticket2/80 rounded-2xl p-3 border border-ink/15">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="inline-flex rounded-xl bg-ticket p-0.5 border border-ink/15" role="group" aria-label="幣別切換">
-              <button type="button" data-currency="JPY" class="currency-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition">JPY ¥</button>
-              <button type="button" data-currency="TWD" class="currency-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition">TWD NT$</button>
-            </div>
-            <span id="form-converted-preview" class="num text-xs font-bold text-vermilion">≈ NT$ 0</span>
+            <label for="form-amount" class="text-xs font-bold text-ink/75">刷卡／消費金額（台幣）</label>
+            <span class="font-mono text-[11px] font-bold text-vermilion">TWD NT$</span>
           </div>
 
           <div class="flex items-center bg-snow/90 rounded-xl px-3 py-2 border border-ink/20 focus-within:border-vermilion">
-            <span id="form-currency-prefix" class="num text-xl font-bold text-vermilion mr-2 select-none">¥</span>
+            <span class="num text-xl font-bold text-vermilion mr-2 select-none">NT$</span>
             <input
               id="form-amount"
               type="number"
@@ -339,7 +327,7 @@
               step="any"
               min="0.01"
               required
-              placeholder="輸入金額"
+              placeholder="輸入台幣金額"
               class="num w-full text-2xl font-bold text-ink bg-transparent outline-none placeholder:text-ink/30"
             />
             <button type="button" id="btn-clear-amount" class="shrink-0 ml-1 px-2 py-1 rounded-lg text-[11px] font-bold text-ink/55 hover:text-ink hover:bg-ticket2 transition">歸零</button>
@@ -430,49 +418,6 @@
     </form>
   </div>
 
-  <!-- Exchange Rate Modal -->
-  <div id="rate-modal" class="fixed inset-0 z-40 hidden items-center justify-center modal-backdrop p-4">
-    <div class="w-full max-w-sm bg-ticket text-ink rounded-3xl shadow-2xl border border-ticket2 overflow-hidden animate-slide-up">
-      <div class="ticket-stripe"></div>
-      <div class="px-5 py-3.5 border-b-2 border-dashed border-ink/20 flex items-center justify-between">
-        <div>
-          <div class="font-mono text-[10px] tracking-[0.18em] text-vermilion uppercase">EXCHANGE RATE</div>
-          <h2 class="text-base font-black text-ink">自訂參考匯率</h2>
-        </div>
-        <button id="btn-close-rate-modal" type="button" class="w-8 h-8 rounded-full bg-ticket2 hover:bg-ink/10 flex items-center justify-center text-ink/70 font-mono" aria-label="關閉">✕</button>
-      </div>
-      <form id="rate-form" class="p-5 space-y-4">
-        <p class="text-xs text-ink/70 leading-relaxed">修改後，全站所有日幣與台幣換算、總計與結算金額都會即時重新計算。</p>
-        <div class="bg-ticket2/80 rounded-2xl p-3.5 border border-ink/15 flex items-center justify-between gap-2">
-          <span class="text-sm font-bold text-ink shrink-0">1 日幣 (JPY) ＝</span>
-          <div class="flex items-center gap-1.5">
-            <input
-              id="rate-input"
-              type="number"
-              inputmode="decimal"
-              step="0.0001"
-              min="0.01"
-              max="10"
-              required
-              class="num w-24 text-right text-xl font-bold text-vermilion bg-snow/90 border border-ink/20 rounded-xl px-2.5 py-1.5 outline-none focus:border-vermilion"
-            />
-            <span class="text-xs font-bold text-ink/70">台幣</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-[11px] text-ink/60 mr-1 font-bold">常用：</span>
-          <button type="button" data-preset-rate="0.210" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.210</button>
-          <button type="button" data-preset-rate="0.215" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.215</button>
-          <button type="button" data-preset-rate="0.220" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.220</button>
-          <button type="button" data-preset-rate="0.225" class="preset-rate-btn num text-xs px-2.5 py-1 rounded-lg bg-ticket2 hover:bg-ink hover:text-snow text-ink font-semibold transition">0.225</button>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-night hover:bg-night2 text-gold font-bold text-sm transition">
-          套用匯率
-        </button>
-      </form>
-    </div>
-  </div>
-
   <!-- Category Detail Modal (Tap any category in Overview to inspect items) -->
   <div id="category-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
     <div class="w-full max-w-lg bg-night text-snow rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88dvh] flex flex-col animate-slide-up overflow-hidden border border-gold/30">
@@ -494,16 +439,17 @@
     </div>
   </div>
 
-  <!-- Confirmation Modal (In-page replacement for confirm()) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
-    <div class="w-full max-w-xs bg-ticket text-ink rounded-3xl shadow-2xl border border-ticket2 overflow-hidden animate-slide-up">
+  <!-- Confirmation Modal (Double-Check Dialog) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-backdrop p-4">
+    <div class="w-full max-w-xs bg-ticket text-ink rounded-3xl shadow-2xl border-2 border-vermilion/60 overflow-hidden animate-slide-up">
       <div class="ticket-stripe"></div>
       <div class="p-5">
-        <h3 id="confirm-title" class="text-base font-black text-ink">確認操作</h3>
-        <p id="confirm-message" class="text-xs text-ink/75 mt-2 leading-relaxed"></p>
-        <div class="mt-5 grid grid-cols-2 gap-2.5">
-          <button id="btn-confirm-cancel" type="button" class="py-2.5 rounded-xl bg-ticket2 hover:bg-ink/15 text-ink text-xs font-bold transition">取消</button>
-          <button id="btn-confirm-ok" type="button" class="py-2.5 rounded-xl bg-vermilion hover:bg-vermilion/90 text-snow text-xs font-bold transition">確定</button>
+        <div class="font-mono text-[10px] tracking-[0.16em] text-vermilion font-bold uppercase mb-1">DOUBLE CHECK</div>
+        <h3 id="confirm-title" class="text-base font-black text-ink">⚠️ 確認操作</h3>
+        <p id="confirm-message" class="text-xs text-ink/85 mt-2 leading-relaxed bg-ticket2/70 rounded-xl p-3 border border-ink/10 whitespace-pre-line"></p>
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button id="btn-confirm-cancel" type="button" class="py-3 rounded-xl bg-ticket2 hover:bg-ink/15 text-ink text-xs font-bold transition">取消保留</button>
+          <button id="btn-confirm-ok" type="button" class="py-3 rounded-xl bg-vermilion hover:bg-vermilion/90 text-snow text-xs font-black transition shadow-sm">確定刪除</button>
         </div>
       </div>
     </div>
@@ -513,7 +459,7 @@
   <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-night border border-gold/50 text-gold text-xs font-bold shadow-xl whitespace-nowrap animate-fade-in"></div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-full bg-night border border-gold/50 text-gold text-xs font-bold shadow-xl whitespace-nowrap animate-fade-in"></div>
 
   <script>
     (function () {
@@ -712,7 +658,7 @@
       };
 
       let formDraft = {
-        currency: 'JPY',
+        currency: 'TWD',
         category: 'food',
         payer: '娟',
         splitType: 'split',
@@ -906,8 +852,6 @@
       }
 
       function renderHeader() {
-        document.getElementById('header-rate-value').textContent = 'NT$' + state.rate;
-
         const hasSamples = state.expenses.some(function (e) { return e.isSample; });
         const banner = document.getElementById('sample-banner');
         if (hasSamples) banner.classList.remove('hidden');
@@ -982,7 +926,7 @@
         const amountClass = item.settled ? 'num text-base font-bold text-ink/55 line-through leading-tight' : 'num text-base font-bold text-ink leading-tight';
         const subAmountHtml = item.settled
           ? '<div class="text-[10px] font-bold text-railGreen mt-0.5">不計入拆帳</div>'
-          : '<div class="num text-[11px] font-medium text-vermilion mt-0.5">' + altStr + '</div>';
+          : '';
 
         return (
           '<article class="ticket-card ' + tiltClass + '">' +
@@ -1043,7 +987,7 @@
                 '<div class="text-sm font-black text-ink mt-0.5 flex items-baseline flex-wrap gap-1">' +
                   '<span class="text-vermilion">花</span> 需轉帳給 <span class="text-railBlue">娟</span>' +
                   '<span class="num text-lg text-vermilion ml-1">' + fmtTWD(absDiffTWD) + '</span>' +
-                  '<span class="num text-xs font-medium text-ink/65">（約 ' + fmtJPY(absDiffJPY) + '）</span>' +
+                  
                 '</div>' +
               '</div>' +
               '<div class="hanko-stamp w-12 h-12 shrink-0 flex flex-col items-center justify-center text-[10px] font-black leading-tight">' +
@@ -1058,7 +1002,7 @@
                 '<div class="text-sm font-black text-ink mt-0.5 flex items-baseline flex-wrap gap-1">' +
                   '<span class="text-railBlue">娟</span> 需轉帳給 <span class="text-vermilion">花</span>' +
                   '<span class="num text-lg text-vermilion ml-1">' + fmtTWD(absDiffTWD) + '</span>' +
-                  '<span class="num text-xs font-medium text-ink/65">（約 ' + fmtJPY(absDiffJPY) + '）</span>' +
+                  
                 '</div>' +
               '</div>' +
               '<div class="hanko-stamp w-12 h-12 shrink-0 flex flex-col items-center justify-center text-[10px] font-black leading-tight">' +
@@ -1162,23 +1106,22 @@
               '</div>' +
 
               '<div class="mt-3 pr-16">' +
-                '<div class="text-xs font-bold text-ink/70">行程總花費（折合台幣）</div>' +
+                '<div class="text-xs font-bold text-ink/70">計入拆帳總花費（台幣）</div>' +
                 '<div class="disp-num text-4xl font-bold text-ink tracking-tight mt-0.5">' + fmtTWD(totals.totalTWD) + '</div>' +
-                '<div class="num text-xs font-bold text-vermilion mt-1">折合日幣約 ' + fmtJPY(totals.totalJPY) + '（匯率 ' + state.rate + '）</div>' +
               '</div>' +
             '</div>' +
 
             // Stub section
             '<div class="bg-ticket2/85 px-5 py-3 ticket-dash grid grid-cols-2 gap-3 text-xs">' +
               '<div>' +
-                '<div class="font-mono text-[10px] text-ink/60 uppercase">RAW JPY SPENT</div>' +
-                '<div class="text-[11px] font-bold text-ink/75">原始日幣花費</div>' +
-                '<div class="num font-bold text-base text-ink mt-0.5">' + fmtJPY(totals.rawJPY) + '</div>' +
+                '<div class="font-mono text-[10px] text-ink/60 uppercase">PER PERSON AVG</div>' +
+                '<div class="text-[11px] font-bold text-ink/75">平均每人花費</div>' +
+                '<div class="num font-bold text-base text-ink mt-0.5">' + fmtTWD(totals.totalTWD / 2) + '</div>' +
               '</div>' +
               '<div class="border-l border-dashed border-ink/20 pl-3">' +
-                '<div class="font-mono text-[10px] text-ink/60 uppercase">RAW TWD SPENT</div>' +
-                '<div class="text-[11px] font-bold text-ink/75">原始台幣花費</div>' +
-                '<div class="num font-bold text-base text-ink mt-0.5">' + fmtTWD(totals.rawTWD) + '</div>' +
+                '<div class="font-mono text-[10px] text-ink/60 uppercase">SETTLED RECORDS</div>' +
+                '<div class="text-[11px] font-bold text-ink/75">已結清另計（' + totals.settledCount + ' 筆）</div>' +
+                '<div class="num font-bold text-base text-railGreen mt-0.5">' + fmtTWD(totals.settledTWD) + '</div>' +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -1360,15 +1303,7 @@
               '</div>' +
               '<div class="text-right shrink-0">' +
                 '<div class="disp-num text-2xl font-bold text-ink">' + fmtTWD(totals.totalTWD) + '</div>' +
-                '<div class="num text-xs font-bold text-vermilion">≈ ' + fmtJPY(totals.totalJPY) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="bg-ticket2/80 px-4 py-2.5 ticket-dash flex items-center justify-between text-xs text-ink/75">' +
-              '<span class="font-bold">計入原幣明細</span>' +
-              '<div class="num flex items-center gap-2 font-bold text-ink">' +
-                '<span>日幣 ' + fmtJPY(totals.rawJPY) + '</span>' +
-                '<span class="text-ink/30">|</span>' +
-                '<span>台幣 ' + fmtTWD(totals.rawTWD) + '</span>' +
+                '<div class="font-mono text-[10px] font-bold text-ink/55 mt-0.5">TWD</div>' +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -1402,7 +1337,7 @@
             '<span class="text-snow/75">計入先付：<strong class="num text-gold">' + fmtTWD(totals.totalTWD) + '</strong></span>' +
             (totals.settledCount > 0
               ? '<span class="text-[11px] text-railGreen font-bold">另有已結清 ' + totals.settledCount + ' 筆（' + fmtTWD(totals.settledTWD) + '）</span>'
-              : '<span class="num text-snow/60">≈ ' + fmtJPY(totals.totalJPY) + '</span>');
+              : '<span class="font-mono text-[11px] text-snow/55">TWD 台幣</span>');
         } else {
           const cat = getCategory(openDetailFilter.value);
           items = state.expenses
@@ -1415,7 +1350,7 @@
             '<span class="text-snow/75">計入總計：<strong class="num text-gold">' + fmtTWD(totals.totalTWD) + '</strong></span>' +
             (totals.settledCount > 0
               ? '<span class="text-[11px] text-railGreen font-bold">已結清 ' + totals.settledCount + ' 筆（' + fmtTWD(totals.settledTWD) + '）</span>'
-              : '<span class="num text-snow/60">≈ ' + fmtJPY(totals.totalJPY) + '</span>');
+              : '<span class="font-mono text-[11px] text-snow/55">TWD 台幣</span>');
         }
 
         const listEl = document.getElementById('category-modal-list');
@@ -1490,12 +1425,7 @@
       }
 
       function syncFormButtonStates() {
-        document.querySelectorAll('.currency-btn').forEach(function (btn) {
-          const active = btn.getAttribute('data-currency') === formDraft.currency;
-          btn.className = 'currency-btn px-3 py-1 rounded-lg text-xs font-bold font-mono transition ' +
-            (active ? 'bg-vermilion text-snow shadow-xs' : 'text-ink/60 hover:text-ink');
-        });
-        document.getElementById('form-currency-prefix').textContent = formDraft.currency === 'JPY' ? '¥' : 'NT$';
+
 
         document.querySelectorAll('.cat-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-category') === formDraft.category;
@@ -1544,17 +1474,7 @@
       }
 
       function updateAmountPreview() {
-        const rawVal = parseFloat(document.getElementById('form-amount').value);
-        const preview = document.getElementById('form-converted-preview');
-        if (!rawVal || rawVal <= 0 || isNaN(rawVal)) {
-          preview.textContent = formDraft.currency === 'JPY' ? '≈ NT$ 0' : '≈ ¥0';
-          return;
-        }
-        if (formDraft.currency === 'JPY') {
-          preview.textContent = '≈ ' + fmtTWD(toTWD(rawVal, 'JPY'));
-        } else {
-          preview.textContent = '≈ ' + fmtJPY(toJPY(rawVal, 'TWD'));
-        }
+        // Pure TWD mode — no currency conversion preview needed
       }
 
       function openExpenseModal(editItem) {
@@ -1569,7 +1489,7 @@
           document.getElementById('form-date').value = editItem.date;
           document.getElementById('form-amount').value = editItem.amount;
           document.getElementById('form-note').value = editItem.note || '';
-          formDraft.currency = editItem.currency || 'JPY';
+          formDraft.currency = 'TWD';
           formDraft.category = editItem.category || 'food';
           formDraft.payer = editItem.payer || '娟';
           formDraft.splitType = editItem.splitType || 'split';
@@ -1582,7 +1502,7 @@
           document.getElementById('form-date').value = defaultDate;
           document.getElementById('form-amount').value = '';
           document.getElementById('form-note').value = '';
-          formDraft.currency = defaultDate === 'pre' ? 'TWD' : 'JPY';
+          formDraft.currency = 'TWD';
           formDraft.category = 'food';
           formDraft.payer = '娟';
           formDraft.splitType = 'split';
@@ -1606,22 +1526,12 @@
         modal.classList.remove('flex');
       }
 
-      function openRateModal() {
-        document.getElementById('rate-input').value = state.rate;
-        const modal = document.getElementById('rate-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
 
-      function closeRateModal() {
-        const modal = document.getElementById('rate-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
 
-      function openConfirm(title, message, onOk) {
+      function openConfirm(title, message, onOk, okLabel) {
         document.getElementById('confirm-title').textContent = title;
         document.getElementById('confirm-message').textContent = message;
+        document.getElementById('btn-confirm-ok').textContent = okLabel || '確定刪除';
         confirmCallback = onOk;
         const modal = document.getElementById('confirm-modal');
         modal.classList.remove('hidden');
@@ -1646,20 +1556,18 @@
         let settleLine = '✨ 結算：兩人已完全扯平，無需轉帳！';
         if (Math.round(absDiffTWD) > 0) {
           if (totals.netJuanTWD > 0) {
-            settleLine = '💰 結算：花 需轉帳給 娟 ' + fmtTWD(absDiffTWD) + '（約 ' + fmtJPY(absDiffJPY) + '）';
+            settleLine = '💰 結算：花 需轉帳給 娟 ' + fmtTWD(absDiffTWD);
           } else {
-            settleLine = '💰 結算：娟 需轉帳給 花 ' + fmtTWD(absDiffTWD) + '（約 ' + fmtJPY(absDiffJPY) + '）';
+            settleLine = '💰 結算：娟 需轉帳給 花 ' + fmtTWD(absDiffTWD);
           }
         }
 
         const lines = [
           '🎫 雪夜車票・日本跨年旅費結算（娟 & 花）',
           '行程：2026/12/25 – 2027/01/04',
-          '參考匯率：1 JPY = ' + state.rate + ' TWD',
           '━━━━━━━━━━━━━━',
           '【行程總花費】',
-          '• 總計：' + fmtTWD(totals.totalTWD) + '（約 ' + fmtJPY(totals.totalJPY) + '）',
-          '• 原始花費：日幣 ' + fmtJPY(totals.rawJPY) + ' ＋ 台幣 ' + fmtTWD(totals.rawTWD),
+          '• 計入拆帳總計：' + fmtTWD(totals.totalTWD) + (totals.settledCount > 0 ? ('（另有已結清 ' + fmtTWD(totals.settledTWD) + ' 不計入）') : ''),
           '',
           '【雙人付款與拆帳】',
           '• 娟：先付 ' + fmtTWD(totals.juanPaidTWD) + ' ／ 應負擔 ' + fmtTWD(totals.juanShareTWD),
@@ -1730,7 +1638,7 @@
       }
 
       function exportCSV() {
-        const headers = ['日期', '分類', '備註', '付款人', '分帳方式', '原始幣別', '原始金額', '折合台幣(TWD)', '折合日幣(JPY)', '匯率'];
+        const headers = ['日期', '分類', '備註', '付款人', '分帳方式', '金額(TWD)', '已結清'];
         const rows = [headers.join(',')];
 
         state.expenses.forEach(function (item) {
@@ -1742,11 +1650,8 @@
             item.note || '',
             item.payer,
             getSplitLabel(item.splitType),
-            item.currency,
-            item.amount,
             Math.round(toTWD(item.amount, item.currency)),
-            Math.round(toJPY(item.amount, item.currency)),
-            state.rate
+            item.settled ? '是' : '否'
           ].map(function (v) {
             return '"' + String(v).replace(/"/g, '""') + '"';
           });
@@ -1858,8 +1763,8 @@
             if (!target) return;
             const desc = target.note || getCategory(target.category).name;
             openConfirm(
-              '刪除這筆消費？',
-              '確定要刪除「' + desc + '（' + fmtOriginal(target.amount, target.currency) + '）」嗎？',
+              '⚠️ 確定要刪除這筆消費？',
+              '項目：' + desc + '\n日期：' + getTabInfo(target.date).label + '　付款人：' + target.payer + '\n金額：' + fmtOriginal(target.amount, target.currency) + '\n\n刪除後無法復原，請再次確認。',
               function () {
                 state.expenses = state.expenses.filter(function (item) { return item.id !== id; });
                 saveState();
@@ -1919,7 +1824,6 @@
           }
         });
 
-        document.getElementById('btn-open-rate').addEventListener('click', openRateModal);
         document.getElementById('btn-clear-samples-banner').addEventListener('click', requestClearSamples);
         document.getElementById('btn-fab-add').addEventListener('click', function () { openExpenseModal(null); });
 
@@ -2008,8 +1912,8 @@
             if (!target) return;
             const desc = target.note || getCategory(target.category).name;
             openConfirm(
-              '刪除這筆消費？',
-              '確定要刪除「' + desc + '（' + fmtOriginal(target.amount, target.currency) + '）」嗎？',
+              '⚠️ 確定要刪除這筆消費？',
+              '項目：' + desc + '\n日期：' + getTabInfo(target.date).label + '　付款人：' + target.payer + '\n金額：' + fmtOriginal(target.amount, target.currency) + '\n\n刪除後無法復原，請再次確認。',
               function () {
                 state.expenses = state.expenses.filter(function (item) { return item.id !== id; });
                 saveState();
@@ -2071,28 +1975,7 @@
           renderApp();
         });
 
-        document.getElementById('btn-close-rate-modal').addEventListener('click', closeRateModal);
-        document.getElementById('rate-modal').addEventListener('click', function (e) {
-          if (e.target.id === 'rate-modal') closeRateModal();
-        });
-        document.querySelectorAll('.preset-rate-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            document.getElementById('rate-input').value = btn.getAttribute('data-preset-rate');
-          });
-        });
-        document.getElementById('rate-form').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const val = parseFloat(document.getElementById('rate-input').value);
-          if (!val || val <= 0 || isNaN(val)) {
-            showToast('請輸入有效的匯率數值');
-            return;
-          }
-          state.rate = val;
-          saveState();
-          closeRateModal();
-          renderApp();
-          showToast('已更新匯率為 1 JPY = ' + val + ' TWD');
-        });
+
 
         document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
         document.getElementById('confirm-modal').addEventListener('click', function (e) {
